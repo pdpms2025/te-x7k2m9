@@ -306,6 +306,10 @@ main{gap:12px}
 .sit{background:#f2f8f7 !important;border:1px solid #dcebe8 !important;box-shadow:none !important}
 .sit.sel{background:#d4ebe6 !important;border:none !important;box-shadow:0 0 0 3px var(--hl) !important}
 .stat>div{border:1.5px solid #cfe2de !important}
+
+.sit .wk{white-space:nowrap}
+.sit .new{display:inline-block;white-space:nowrap;padding:0 5px}
+@media (max-width:380px){ .sit .new{font-size:9px;padding:0 3px;margin-left:3px} }
 </style><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16223b"><link rel="apple-touch-icon" href="icons/icon-192.png"><link rel="icon" href="icons/icon-192.png"><link rel="manifest" href="manifest.json"></head>
 <body>
 <div class="app">
@@ -2318,7 +2322,7 @@ days:[
 ]});
 
 SITS.push({
-id:"taxrefund", name:"면세 환급(택스 리펀드)", role:"점원·환급 창구 직원", week:17, isNew:true,
+id:"taxrefund", name:"택스 리펀드", role:"점원·환급 창구 직원", week:17, isNew:true,
 R:{
  "Yes, please. Here is my passport.":"네, 주세요. 여기 여권이요.",
  "Here you are.":"여기 있어요.",

@@ -2711,6 +2711,8 @@ function findIndex(){
   SITS.forEach(s => s.days.forEach((d, i) => {
     d.words.forEach(w => add({en:w[0], ko:w[1], pr:w[2], sit:s.id, sn:s.name, wk:s.week, day:i+1, t:"단어"}));
     d.speak.forEach(x => add({en:x.en, ko:x.ko, pr:x.pr, sit:s.id, sn:s.name, wk:s.week, day:i+1, t:"문장"}));
+    d.listen.forEach(l => { if(l.r && s.R && s.R[l.r]) add({en:l.r, ko:s.R[l.r], pr:"", sit:s.id, sn:s.name, wk:s.week, day:i+1, t:"대답"}); });
+    d.listen.forEach(l => add({en:l.v[0], ko:l.ko, pr:l.pr, sit:s.id, sn:s.name, wk:s.week, day:i+1, t:"들리는 말"}));
   }));
   PAT_POOL.forEach(x => { const s = sitById(x.sit); if(s) add({en:x.en, ko:x.ko, pr:x.pr, sit:x.sit, sn:s.name, wk:s.week, day:0, t:"패턴"}); });
   FIDX = out; return FIDX;
@@ -2923,6 +2925,10 @@ function renderHome(){
       <button class="btn ghost" id="gofind" style="flex:1">🔍 문장 찾기</button>
       <button class="btn ghost" id="gofav" style="flex:1">⭐ 즐겨찾기 ${favCount()||""}</button>
     </div>
+    <div class="tiles">
+      <button class="tile" id="gor"><b>🎧 틀어만 두기</b><span>${RS.on?"▶ 재생 중 · 트랙 "+RADIO[RS.n].n:"필수 단어 "+RTOTAL+"개"}</span></button>
+      <button class="tile" id="pt"><b>🔁 패턴 훈련</b><span>틀 하나로 문장 늘리기</span></button>
+    </div>
     <div class="card">
       <div class="bar"><h2>상황 고르기</h2><span class="min">주 1개 추천</span></div>
       <div class="sits">${ALL.map(s=>`<button class="sit ${s.id===sel.id?"sel":""}" data-sit="${s.id}"><span class="wk">${s.week}주${s.isNew?`<span class="new">NEW</span>`:""}</span><span class="nm">${esc(s.name)}</span>${s.id==="review"?`<span class="dd"><i class="${p.done["review-1"]?"on":""}"></i></span>`:`<span class="dd"><i class="${doneMark(s.id,1)}"></i><i class="${doneMark(s.id,2)}"></i></span>`}</button>`).join("")}</div>
@@ -2931,10 +2937,6 @@ function renderHome(){
       <div class="bar"><h2>${esc(sel.name)}</h2>${sel.id==="review"?"":`<div class="seg" role="group" aria-label="학습일">${[1,2].map(d=>`<button data-day="${d}" aria-pressed="${p.sel.day===d}">${d}일차</button>`).join("")}</div>`}</div>
       <div class="note">${sel.id==="review"?"배운 상황 중 3곳을 골라 단어·듣기·말하기·대화를 섞어서 복습해요.":esc(sel.days[p.sel.day-1].title)+` · 단어 12개, 듣기 5, 말하기 ${sel.days[p.sel.day-1].speak.length}(패턴 드릴 포함), 대화 ${sel.days[p.sel.day-1].dialog.length}턴`}</div>
       <div class="routine">${STEP_NAMES.map((n,i)=>`<span class="num">${i+1}</span><span>${n}</span><span class="min">${STEP_MIN[i]}분</span>`).join("")}</div>
-    </div>
-    <div class="tiles">
-      <button class="tile" id="gor"><b>🎧 틀어만 두기</b><span>${RS.on?"▶ 재생 중 · 트랙 "+RADIO[RS.n].n:"필수 단어 "+RTOTAL+"개"}</span></button>
-      <button class="tile" id="pt"><b>🔁 패턴 훈련</b><span>틀 하나로 문장 늘리기</span></button>
     </div>
     <div class="card">
       <div class="setting"><b>목소리</b>
@@ -3330,19 +3332,35 @@ function renderDone(){
 
 function renderFind(){
   setSteps(-1);
+  const favOnly = !!(S && S.fav), q = (S && S.q) || "";
+  $("#main").innerHTML = `
+    <div class="card">
+      <div class="bar"><h2>${favOnly?"즐겨찾기":"문장 찾기"}</h2><span class="min" id="fcnt">${favOnly?favCount()+"개":"현지에서 바로"}</span></div>
+      <input id="fq" type="search" inputmode="search" autocomplete="off" placeholder="한국어 또는 영어로 찾기" value="${esc(q)}"
+        style="width:100%;font-size:18px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)">
+      <div class="note" id="fnote" style="margin-top:6px"></div>
+    </div>
+    <div id="fres" style="display:flex;flex-direction:column;gap:12px"></div>`;
+  const box = $("#fq");
+  const upd = ()=>{ S.q = box.value; drawFind(); };
+  box.addEventListener("input", upd);
+  box.addEventListener("compositionend", upd);
+  drawFind();
+  foot(`<div class="row"><button class="btn ghost" id="fswap" style="flex:1">${favOnly?"전체에서 찾기":"즐겨찾기 보기"}</button><button class="btn" id="fhome" style="flex:1">홈으로</button></div>`);
+  $("#fswap").onclick = ()=>{ S.fav = !favOnly; render(); };
+  $("#fhome").onclick = ()=>{ view="home"; S=null; render(); };
+}
+function drawFind(){
   const p = prof(), favOnly = !!(S && S.fav), q = (S && S.q) || "";
   const hits = findHits(q, favOnly);
   const empty = favOnly
     ? (q ? "찾는 말이 즐겨찾기에 없어요." : "아직 즐겨찾기한 문장이 없어요. 찾기에서 ☆를 눌러 담아 두세요.")
     : (q ? "찾는 말이 없어요. 한국어나 영어로 다시 써 보세요." : "한국어나 영어로 써 보세요. 예: 화장실, 얼마, receipt");
-  $("#main").innerHTML = `
-    <div class="card">
-      <div class="bar"><h2>${favOnly?"즐겨찾기":"문장 찾기"}</h2><span class="min">${favOnly?favCount()+"개":"현지에서 바로"}</span></div>
-      <input id="fq" type="search" inputmode="search" placeholder="한국어 또는 영어로 찾기" value="${esc(q)}"
-        style="width:100%;font-size:18px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)">
-      <div class="note" style="margin-top:6px">${hits.length?hits.length+"개 찾았어요. 문장을 누르면 소리가 나요.":empty}</div>
-    </div>
-    ${hits.map((x,i)=>`
+  const note=$("#fnote"), res=$("#fres"), cnt=$("#fcnt");
+  if(!note||!res) return;
+  note.textContent = hits.length ? hits.length+"개 찾았어요. 문장을 누르면 소리가 나요." : empty;
+  if(cnt && favOnly) cnt.textContent = favCount()+"개";
+  res.innerHTML = hits.map((x,i)=>`
       <div class="card" style="padding:12px">
         <div class="row" style="align-items:flex-start;gap:8px">
           <button class="btn ghost" data-play="${i}" style="flex:1;text-align:left;padding:8px 10px">
@@ -3353,14 +3371,9 @@ function renderFind(){
           </button>
           <button class="btn ghost" data-fav="${esc(x.en)}" aria-label="즐겨찾기" style="flex:0 0 52px;font-size:20px">${p.fav[x.en]?"★":"☆"}</button>
         </div>
-      </div>`).join("")}`;
-  const box = $("#fq");
-  box.oninput = ()=>{ S.q = box.value; const at = box.selectionStart; render(); const b2 = $("#fq"); if(b2){ b2.focus(); try{ b2.setSelectionRange(at, at); }catch(e){} } };
-  $("#main").querySelectorAll("[data-play]").forEach(b=>b.onclick=()=>{ const x = hits[+b.dataset.play]; playFind(x.en, x.sit); });
-  $("#main").querySelectorAll("[data-fav]").forEach(b=>b.onclick=()=>{ toggleFav(b.dataset.fav); render(); });
-  foot(`<div class="row"><button class="btn ghost" id="fswap" style="flex:1">${favOnly?"전체에서 찾기":"즐겨찾기 보기"}</button><button class="btn" id="fhome" style="flex:1">홈으로</button></div>`);
-  $("#fswap").onclick = ()=>{ S.fav = !favOnly; render(); };
-  $("#fhome").onclick = ()=>{ view="home"; S=null; render(); };
+      </div>`).join("");
+  res.querySelectorAll("[data-play]").forEach(b=>b.onclick=()=>{ const x = hits[+b.dataset.play]; playFind(x.en, x.sit); });
+  res.querySelectorAll("[data-fav]").forEach(b=>b.onclick=()=>{ toggleFav(b.dataset.fav); drawFind(); });
 }
 function renderRadio(){
   setSteps(-1);

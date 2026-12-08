@@ -121,6 +121,8 @@ audio{width:100%;height:36px}
 .sit .dd{display:flex;gap:3px;margin-top:auto}
 .sit .dd i{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--line);display:block}
 .sit .dd i.on{background:var(--good);border-color:var(--good)}
+.sit .new{font-size:10px;font-weight:700;color:#fff;background:#d94b3d;border-radius:6px;padding:0 5px;margin-left:4px}
+.ftcard .say{display:flex;flex-direction:column;gap:6px}
 .sit.sel{border-color:var(--accent);background:var(--bg);box-shadow:inset 0 0 0 1px var(--accent)}
 .center{text-align:center;align-items:center}
 @media (prefers-reduced-motion: no-preference){
@@ -289,7 +291,7 @@ restaurant:[
   {ko:"화장실은 어디예요?", en:"Where is the restroom, please?", pr:"웨어 이즈 더 레스트룸, 플리즈?", tip:"<b>Where is the ___?</b> 틀: 장소를 찾을 때. 빈칸에 화장실, 출구, 역을 넣어 보세요."}]
 ],
 airport:[
- [{ko:"자리를 바꿀 수 있을까요?", en:"Can I change my seat?", pr:"캔 아이 테이크 디스 백 온 더 플레인?", tip:"<b>Can I ___?</b> 틀: 허락을 구할 때. 빈칸에 동사만 바꾸면 돼요. 예: Can I sit here?"},
+ [{ko:"자리를 바꿀 수 있을까요?", en:"Can I change my seat?", pr:"캔 아이 체인지 마이 씻?", tip:"<b>Can I ___?</b> 틀: 허락을 구할 때. 빈칸에 동사만 바꾸면 돼요. 예: Can I sit here?"},
   {ko:"창가 자리 있나요?", en:"Do you have a window seat?", pr:"두 유 해브 어 윈도우 씻?", tip:"<b>Do you have ___?</b> 틀: 있는지 물을 때. 빈칸에 물, 자리, 충전기를 넣어 보세요."}],
  [{ko:"시내로 가는 버스는 어디서 타요?", en:"Where is the bus to the city?", pr:"웨어 이즈 더 버스 투 더 시티?", tip:"<b>Where is the ___?</b> 틀. 빈칸에 택시, 기차, 셔틀을 넣어 보세요."},
   {ko:"가장 가까운 편의점은 어디예요?", en:"Where is the nearest convenience store?", pr:"웨어 이즈 더 니어리스트 컨비니언스 스토어?", tip:"<b>nearest</b>를 붙이면 '가장 가까운'이 돼요. 장소 이름만 바꾸면 돼요."}]
@@ -2123,6 +2125,390 @@ dialog:[
 
 
 SITS.sort((a,b)=>a.week-b.week);
+/* ===== 시니어 확장 상황 4개 (2026-12): 골프장 · 렌터카·주유 · 택스 리펀드 · 마사지·스파 ===== */
+SITS.push({
+id:"golf", name:"골프장", role:"골프장 직원·캐디", week:15, isNew:true,
+R:{
+ "It's at eight thirty.":"8시 30분이에요.",
+ "Four players, please.":"네 명이요.",
+ "We'd like a cart, please.":"카트 탈게요.",
+ "How much is the caddie fee?":"캐디피는 얼마예요?",
+ "Thank you. Where is the first tee?":"고마워요. 1번 홀은 어디예요?",
+ "The reservation is under Kim.":"김 이름으로 예약했어요.",
+ "Do you have rental clubs?":"골프채 대여 되나요?",
+ "Which club do you recommend?":"어떤 채가 좋을까요?",
+ "Okay, I'll aim a little right.":"네, 조금 오른쪽을 볼게요.",
+ "How far is it to the green?":"그린까지 얼마나 남았어요?",
+ "No problem. We'll wait.":"괜찮아요. 기다릴게요.",
+ "Okay, I'll hit another ball.":"네, 하나 더 칠게요.",
+ "Yes, let's take a short break.":"네, 잠깐 쉬어요.",
+ "Thank you for your help today.":"오늘 도와주셔서 고마워요.",
+ "Nice shot!":"굿샷!",
+ "Can we rent a cart?":"카트 빌릴 수 있나요?",
+ "How much is the green fee?":"그린피가 얼마예요?"
+},
+days:[
+{title:"체크인·티오프 준비",
+ words:[["tee time","티 타임 (출발 시간)","티 타임"],["green fee","그린피 (코스 이용료)","그린 피"],["cart","골프 카트","카트"],["caddie","캐디","캐디"],["caddie fee","캐디피","캐디 피"],["locker","사물함","라커"],["rental clubs","대여 골프채","렌털 클럽스"],["driving range","연습장","드라이빙 레인지"],["first tee","1번 홀 출발 지점","퍼스트 티"],["starter","출발 안내 직원","스타터"],["tip","팁","팁"],["scorecard","스코어카드","스코어카드"]],
+ listen:[
+  {ko:"티 타임이 몇 시예요?", v:["What time is your tee time?","What's your tee time today?","When is your tee time?"], pr:"왓 타임 이즈 유어 티 타임?", tip:"<b>tee time</b>만 들리면 출발 시간 질문이에요. 예약 확인서를 보여 줘도 돼요.", r:"It's at eight thirty."},
+  {ko:"몇 분이 치세요?", v:["How many players?","How many in your group?","Is it a foursome today?"], pr:"하우 매니 플레이어즈?", tip:"<b>how many</b>, <b>foursome</b>(4인 1조)이 들리면 인원 질문이에요.", r:"Four players, please."},
+  {ko:"카트 타세요, 걸어서 도세요?", v:["Will you be riding or walking?","Would you like a cart, or are you walking?","Cart or walking today?"], pr:"윌 유 비 라이딩 오어 워킹?", tip:"<b>riding</b> = 카트 타기, <b>walking</b> = 걸어서. 둘 중 하나를 고르면 돼요.", r:"We'd like a cart, please."},
+  {ko:"캐디피는 현금으로 따로 내셔야 해요.", v:["The caddie fee is paid separately, in cash.","Please pay the caddie fee in cash.","Caddie fees are cash only."], pr:"더 캐디 피 이즈 페이드 세퍼릿리, 인 캐시", tip:"<b>caddie fee</b>와 <b>cash</b>만 잡으면 돼요. 나라마다 달라서 현금을 미리 챙기세요.", r:"How much is the caddie fee?"},
+  {ko:"1번 홀로 가세요. 스타터가 불러 드려요.", v:["Please go to the first tee. The starter will call you.","Head to the first tee, please.","You're up next on the first tee."], pr:"플리즈 고 투 더 퍼스트 티", tip:"<b>first tee</b> = 1번 홀 출발 지점. <b>You're up next</b>는 '다음 차례예요'.", r:"Thank you. Where is the first tee?"}
+ ],
+ speak:[
+  {en:"We have a tee time at eight thirty.", ko:"8시 30분 티 타임 예약했어요.", pr:"위 해브 어 티 타임 앳 에잇 써티", tip:"시간은 숫자를 두 개로 끊어 말해요. 8:30 = <b>eight thirty</b>."},
+  {en:"The reservation is under Kim.", ko:"김 이름으로 예약했어요.", pr:"더 레저베이션 이즈 언더 킴", tip:"<b>under ___</b> = ___ 이름으로. 호텔·식당 예약에도 똑같이 써요."},
+  {en:"Can we rent a cart?", ko:"카트 빌릴 수 있나요?", pr:"캔 위 렌트 어 카트?", tip:"<b>rent</b> = 빌리다. 일행이 있으면 <b>we</b>로 말해요."},
+  {en:"How much is the green fee?", ko:"그린피가 얼마예요?", pr:"하우 머치 이즈 더 그린 피?", tip:"<b>How much is ___?</b> 틀. 빈칸에 caddie fee, cart도 넣어 보세요."},
+  {en:"Do you have rental clubs?", ko:"골프채 대여 되나요?", pr:"두 유 해브 렌털 클럽스?", tip:"골프채를 안 가져갔을 때 첫마디예요. <b>clubs</b> = 골프채."}
+ ],
+ dialog:[
+  {w:0, o:["It's at eight thirty.","Four players, please.","No, thank you."]},
+  {sit:"직원이 예약자 이름을 물어요. 김 이름으로 예약했다고 말해 보세요.", o:["The reservation is under Kim.","Four players, please.","I want to cancel."], then:["Thank you, Mr. Kim. You're all checked in.","감사합니다, 김 선생님. 체크인 다 되셨어요."]},
+  {w:1, o:["Four players, please.","How much is the caddie fee?","Yes, I'm fine."]},
+  {w:2, o:["We'd like a cart, please.","It's at eight thirty.","I need a receipt."]},
+  {w:3, o:["How much is the caddie fee?","We'd like a cart, please.","Where is the restroom?"]},
+  {sit:"골프채를 안 가져왔어요. 대여가 되는지 물어보세요.", o:["Do you have rental clubs?","How much is the green fee?","No, thank you."], then:["Yes, a full set is fifty dollars.","네, 풀세트는 50달러예요."]},
+  {w:4, o:["Thank you. Where is the first tee?","It's at eight thirty.","I'll pay by card."]}
+ ]},
+{title:"라운드 중 캐디와 대화",
+ words:[["fairway","페어웨이","페어웨이"],["rough","러프 (긴 풀)","러프"],["bunker","벙커","벙커"],["green","그린","그린"],["putt","퍼트 (굴려 치기)","퍼트"],["hole","홀","호울"],["par","파 (기준 타수)","파"],["distance","거리","디스턴스"],["yards","야드 (거리 단위)","야즈"],["club","골프채","클럽"],["uphill","오르막","업힐"],["halfway house","그늘집","하프웨이 하우스"]],
+ listen:[
+  {ko:"핀까지 150야드 남았어요.", v:["You have about one hundred fifty yards to the pin.","It's one fifty to the flag.","About a hundred and fifty yards left."], pr:"유 해브 어바웃 원 헌드레드 피프티 야즈 투 더 핀", tip:"<b>yards</b> 앞의 숫자만 잡으세요. <b>one fifty</b> = 150이에요.", r:"Which club do you recommend?"},
+  {ko:"이 퍼트는 왼쪽으로 휘어요.", v:["This putt breaks to the left.","It'll break left a little.","Aim a little right. It goes left."], pr:"디스 퍼트 브레익스 투 더 레프트", tip:"<b>break</b> = 공이 휘는 것. <b>left</b>, <b>right</b>만 잡아도 돼요.", r:"Okay, I'll aim a little right."},
+  {ko:"앞 팀이 밀렸어요. 잠시 기다려 주세요.", v:["The group ahead is slow. Please wait a moment.","We need to wait for the group in front.","There's a little backup ahead."], pr:"더 그룹 어헤드 이즈 슬로우", tip:"<b>wait</b>가 들리면 기다리라는 뜻이에요. <b>ahead</b>, <b>in front</b> = 앞 팀.", r:"No problem. We'll wait."},
+  {ko:"공이 오른쪽 숲으로 갔어요. 하나 더 치세요.", v:["Your ball went into the trees on the right. Hit another one.","That's in the trees. Please hit a provisional ball.","It went right, into the woods. Play another ball."], pr:"유어 볼 웬트 인투 더 트리즈 온 더 라이트", tip:"<b>provisional</b> = 잠정구. 공을 못 찾을 것 같을 때 미리 하나 더 쳐요.", r:"Okay, I'll hit another ball."},
+  {ko:"9홀 끝나고 그늘집에서 쉬실래요?", v:["Would you like to stop at the halfway house after nine holes?","Do you want a break after the ninth hole?","We can stop for a drink after nine."], pr:"우드 유 라이크 투 스탑 앳 더 하프웨이 하우스?", tip:"<b>halfway house</b> = 그늘집. <b>break</b>, <b>drink</b>가 들리면 쉬자는 말이에요.", r:"Yes, let's take a short break."}
+ ],
+ speak:[
+  {en:"Which club do you recommend?", ko:"어떤 채가 좋을까요?", pr:"위치 클럽 두 유 레커멘드?", tip:"캐디에게 가장 많이 하는 질문이에요. <b>recommend</b> = 추천하다."},
+  {en:"How far is it to the green?", ko:"그린까지 얼마나 남았어요?", pr:"하우 파 이즈 잇 투 더 그린?", tip:"<b>How far</b> = 얼마나 먼지. 길 물을 때도 그대로 써요."},
+  {en:"Is it uphill or downhill?", ko:"오르막이에요, 내리막이에요?", pr:"이즈 잇 업힐 오어 다운힐?", tip:"<b>A or B?</b> 선택 질문. 끝을 내리며 말해요."},
+  {en:"Nice shot!", ko:"굿샷!", pr:"나이스 샷!", tip:"현지에선 '굿샷'보다 <b>Nice shot!</b>을 더 많이 써요. 동반자에게 꼭 해 주세요."},
+  {en:"Thank you for your help today.", ko:"오늘 도와주셔서 고마워요.", pr:"땡큐 포 유어 헬프 투데이", tip:"라운드가 끝나고 캐디피·팁을 건네며 하는 말이에요."}
+ ],
+ dialog:[
+  {w:0, o:["Which club do you recommend?","Four players, please.","I need a receipt."]},
+  {w:1, o:["Okay, I'll aim a little right.","We'd like a cart, please.","I want to cancel."]},
+  {sit:"그린까지 얼마나 남았는지 캐디에게 물어보세요.", o:["How far is it to the green?","Nice shot!","Do you have rental clubs?"], then:["About eighty yards. Use your nine iron.","약 80야드요. 9번 아이언 쓰세요."]},
+  {w:2, o:["No problem. We'll wait.","Which club do you recommend?","Thank you. Where is the first tee?"]},
+  {w:3, o:["Okay, I'll hit another ball.","Nice shot!","How much is the green fee?"]},
+  {w:4, o:["Yes, let's take a short break.","It's at eight thirty.","I'll pay by card."]},
+  {sit:"라운드가 끝났어요. 캐디에게 오늘 고마웠다고 말해 보세요.", o:["Thank you for your help today.","How far is it to the green?","Can we rent a cart?"], then:["My pleasure. Have a great day!","천만에요. 좋은 하루 보내세요!"]}
+ ]}
+]});
+
+SITS.push({
+id:"rentacar", name:"렌터카·주유", role:"렌터카·주유소 직원", week:16, isNew:true,
+R:{
+ "Here is my license.":"제 면허증이에요.",
+ "Yes, full coverage, please.":"네, 완전 보장으로 할게요.",
+ "When will I get the deposit back?":"보증금은 언제 돌려받아요?",
+ "Okay, I'll fill it up before I return it.":"네, 반납 전에 가득 채울게요.",
+ "There's a scratch here. Can you write it down?":"여기 긁힌 자국이 있어요. 적어 주시겠어요?",
+ "I have a reservation for a rental car.":"렌터카 예약했어요.",
+ "Is this car automatic?":"이 차 자동 변속인가요?",
+ "Does it have a navigation system?":"내비게이션 있어요?",
+ "Where do I drop off the car?":"차는 어디에 반납해요?",
+ "Pump number three, please.":"3번 주유기요.",
+ "Fill it up, please.":"가득 넣어 주세요.",
+ "Sorry. How much is the charge?":"죄송해요. 요금이 얼마예요?",
+ "No problems. It was great.":"문제없었어요. 좋았어요.",
+ "Okay. Thank you for telling me.":"네. 알려 주셔서 고마워요.",
+ "I'd like to return the car.":"차 반납하려고요.",
+ "I have a flat tire.":"타이어가 펑크 났어요.",
+ "Fill it up with unleaded, please.":"무연 휘발유로 가득 넣어 주세요.",
+ "Is this gas or diesel?":"이 차 휘발유예요, 경유예요?",
+ "Can I park here?":"여기 주차해도 되나요?"
+},
+days:[
+{title:"차 빌리기",
+ words:[["rental car","렌터카","렌털 카"],["driver's license","운전면허증","드라이버스 라이선스"],["international license","국제운전면허증","인터내셔널 라이선스"],["insurance","보험","인슈어런스"],["full coverage","완전 보장 (자차 포함)","풀 커버리지"],["deposit","보증금","디파짓"],["automatic","자동 변속","오토매틱"],["navigation","내비게이션","내비게이션"],["pick up","차를 찾다","픽 업"],["drop off","차를 반납하다","드롭 오프"],["mileage","주행 거리","마일리지"],["scratch","긁힌 자국","스크래치"]],
+ listen:[
+  {ko:"운전면허증 보여 주시겠어요?", v:["Can I see your driver's license, please?","License, please.","May I see your license and passport?"], pr:"캔 아이 씨 유어 드라이버스 라이선스, 플리즈?", tip:"한국 면허증·국제운전면허증·여권 세 개를 한 번에 내밀면 돼요.", r:"Here is my license."},
+  {ko:"보험은 완전 보장으로 하시겠어요?", v:["Would you like full coverage insurance?","Do you want to add full insurance?","Would you like to add extra coverage?"], pr:"우쥬 라이크 풀 커버리지 인슈어런스?", tip:"<b>coverage</b>, <b>insurance</b>가 들리면 보험 질문이에요. 해외에선 완전 보장이 마음 편해요.", r:"Yes, full coverage, please."},
+  {ko:"보증금 500달러가 카드에 잡혀요.", v:["We'll put a five hundred dollar deposit on your card.","There's a deposit of five hundred dollars.","A hold of five hundred dollars will be placed on your card."], pr:"위일 풋 어 파이브 헌드레드 달러 디파짓 온 유어 카드", tip:"<b>deposit</b>, <b>hold</b> = 잠시 묶어 두는 돈. 반납하면 풀려요.", r:"When will I get the deposit back?"},
+  {ko:"연료는 가득 채워서 반납해 주세요.", v:["Please return the car with a full tank.","Bring it back full, please.","The car needs to come back with a full tank."], pr:"플리즈 리턴 더 카 위드 어 풀 탱크", tip:"<b>full tank</b> = 가득 채운 연료. 안 채우면 비싼 요금이 붙어요.", r:"Okay, I'll fill it up before I return it."},
+  {ko:"차에 긁힌 곳이 있는지 같이 봐요.", v:["Let's check the car for any scratches.","Please check the car for damage before you go.","Let's look around the car together."], pr:"렛츠 첵 더 카 포 에니 스크래치즈", tip:"<b>scratch</b>, <b>damage</b> = 흠집. 출발 전 사진을 꼭 찍어 두세요.", r:"There's a scratch here. Can you write it down?"}
+ ],
+ speak:[
+  {en:"I have a reservation for a rental car.", ko:"렌터카 예약했어요.", pr:"아이 해브 어 레저베이션 포 어 렌털 카", tip:"카운터에서 첫마디예요. 예약 확인서를 같이 보여 주세요."},
+  {en:"Is this car automatic?", ko:"이 차 자동 변속인가요?", pr:"이즈 디스 카 오토매틱?", tip:"유럽은 수동(<b>manual</b>) 차가 많아요. 꼭 확인하세요."},
+  {en:"Does it have a navigation system?", ko:"내비게이션 있어요?", pr:"더즈 잇 해브 어 내비게이션 시스템?", tip:"<b>Does it have ___?</b> = 그 차에 ___ 있어요?"},
+  {en:"There's a scratch here. Can you write it down?", ko:"여기 긁힌 자국이 있어요. 적어 주시겠어요?", pr:"데어즈 어 스크래치 히어. 캔 유 라잇 잇 다운?", tip:"<b>write it down</b> = 적어 두다. 반납 때 억울한 요금을 막아 줘요."},
+  {en:"Where do I drop off the car?", ko:"차는 어디에 반납해요?", pr:"웨어 두 아이 드롭 오프 더 카?", tip:"<b>drop off</b> = 반납하다, <b>pick up</b> = 찾다."}
+ ],
+ dialog:[
+  {sit:"카운터에 도착했어요. 렌터카 예약했다고 말해 보세요.", o:["I have a reservation for a rental car.","When will I get the deposit back?","Nice shot!"], then:["Great. May I have your name, please?","좋아요. 성함이 어떻게 되세요?"]},
+  {w:0, o:["Here is my license.","Yes, full coverage, please.","No, thank you."]},
+  {w:1, o:["Yes, full coverage, please.","Here is my license.","I need a receipt."]},
+  {w:2, o:["When will I get the deposit back?","Is this car automatic?","Four players, please."]},
+  {w:3, o:["Okay, I'll fill it up before I return it.","Yes, full coverage, please.","Where is the restroom?"]},
+  {w:4, o:["There's a scratch here. Can you write it down?","Here is my license.","I want to cancel."]},
+  {sit:"차 반납 장소를 물어보세요.", o:["Where do I drop off the car?","Does it have a navigation system?","Can I see the menu?"], then:["Just bring it back here, to parking level two.","여기 주차장 2층으로 가져오시면 돼요."]}
+ ]},
+{title:"주유·반납·고장 대처",
+ words:[["gas station","주유소","개스 스테이션"],["fill up","가득 채우다","필 업"],["unleaded","무연 휘발유","언레디드"],["diesel","경유","디젤"],["pump","주유기","펌프"],["parking","주차","파킹"],["toll","통행료","톨"],["flat tire","펑크 난 타이어","플랫 타이어"],["accident","사고","액시던트"],["return","반납(하다)","리턴"],["fuel","연료","퓨얼"],["receipt","영수증","리씨트"]],
+ listen:[
+  {ko:"몇 번 주유기예요?", v:["Which pump are you on?","What pump number?","Which pump, please?"], pr:"위치 펌프 아 유 온?", tip:"미국 주유소는 계산대에서 주유기 번호를 말하고 먼저 결제하는 곳이 많아요.", r:"Pump number three, please."},
+  {ko:"얼마나 넣으시겠어요?", v:["How much would you like to put in?","How much gas do you want?","Fill it up, or a set amount?"], pr:"하우 머치 우쥬 라이크 투 풋 인?", tip:"<b>how much</b>가 들리면 양을 묻는 거예요. 가득이면 <b>Fill it up</b>.", r:"Fill it up, please."},
+  {ko:"연료가 가득 안 차 있네요. 추가 요금이 있어요.", v:["The tank isn't full. There will be an extra charge.","It's not full, so we'll have to charge for fuel.","You'll be charged a refueling fee."], pr:"더 탱크 이즌트 풀. 데어 윌 비 언 엑스트라 차지", tip:"<b>charge</b>, <b>fee</b> = 요금. <b>extra</b>가 붙으면 추가 요금이에요.", r:"Sorry. How much is the charge?"},
+  {ko:"차는 문제없었어요?", v:["How was the car? Any problems?","Did everything go okay with the car?","Any issues with the car?"], pr:"하우 워즈 더 카? 에니 프라블럼즈?", tip:"<b>problems</b>, <b>issues</b> = 문제. 없으면 <b>No problems</b>.", r:"No problems. It was great."},
+  {ko:"이 길은 유료 도로예요. 통행료는 카드로 내세요.", v:["This is a toll road. You can pay the toll by card.","There's a toll ahead. Card is fine.","Toll road ahead. Have your card ready."], pr:"디스 이즈 어 톨 로드", tip:"<b>toll</b> = 통행료. 카드를 미리 꺼내 두세요.", r:"Okay. Thank you for telling me."}
+ ],
+ speak:[
+  {en:"Fill it up with unleaded, please.", ko:"무연 휘발유로 가득 넣어 주세요.", pr:"필 잇 업 위드 언레디드, 플리즈", tip:"<b>unleaded</b> = 무연 휘발유. 유럽에선 <b>petrol</b>이라고도 해요."},
+  {en:"Is this gas or diesel?", ko:"이 차 휘발유예요, 경유예요?", pr:"이즈 디스 개스 오어 디젤?", tip:"기름을 잘못 넣으면 차가 고장 나요. 빌릴 때 꼭 물어보세요."},
+  {en:"I have a flat tire.", ko:"타이어가 펑크 났어요.", pr:"아이 해브 어 플랫 타이어", tip:"<b>flat</b> = 납작한. 바람 빠진 타이어예요. 안전한 곳에 세우고 전화하세요."},
+  {en:"I'd like to return the car.", ko:"차 반납하려고요.", pr:"아이드 라이크 투 리턴 더 카", tip:"<b>I'd like to ___</b> 틀. 반납 영수증도 꼭 받으세요."},
+  {en:"Can I park here?", ko:"여기 주차해도 되나요?", pr:"캔 아이 파크 히어?", tip:"<b>Can I ___?</b> 틀. 해외는 주차 단속이 엄격해요."}
+ ],
+ dialog:[
+  {w:0, o:["Pump number three, please.","Fill it up, please.","No, thank you."]},
+  {w:1, o:["Fill it up, please.","Pump number three, please.","Nice shot!"]},
+  {sit:"반납 카운터에 왔어요. 차를 반납하겠다고 말해 보세요.", o:["I'd like to return the car.","I have a flat tire.","Can I see the menu?"], then:["Sure. Let me check the car.","네. 차를 확인해 볼게요."]},
+  {w:3, o:["No problems. It was great.","Sorry. How much is the charge?","I want to cancel."]},
+  {w:2, o:["Sorry. How much is the charge?","No problems. It was great.","Where is the restroom?"]},
+  {sit:"길에서 타이어가 터졌어요. 렌터카 회사에 전화로 알려 보세요.", o:["I have a flat tire.","Fill it up, please.","Two coffees, please."], then:["Are you safe? Tell me where you are, and we'll send help.","안전하세요? 위치를 알려 주시면 도와드릴게요."]},
+  {w:4, o:["Okay. Thank you for telling me.","Pump number three, please.","I'll pay by card."]}
+ ]}
+]});
+
+SITS.push({
+id:"taxrefund", name:"면세 환급(택스 리펀드)", role:"점원·환급 창구 직원", week:17, isNew:true,
+R:{
+ "Yes, please. Here is my passport.":"네, 주세요. 여기 여권이요.",
+ "Here you are.":"여기 있어요.",
+ "Can I add one more item?":"하나 더 사도 될까요?",
+ "To my card, please.":"카드로 받을게요.",
+ "Where do I get it stamped?":"도장은 어디서 받아요?",
+ "Can I get a tax refund?":"택스 리펀드 받을 수 있나요?",
+ "Could you fill out the form for me?":"서류 좀 작성해 주시겠어요?",
+ "Sure. They're in this bag.":"네. 이 가방에 있어요.",
+ "Yes, they're all new.":"네, 전부 새것이에요.",
+ "Then I'll take it on my card.":"그럼 카드로 받을게요.",
+ "Thank you. Is that all?":"고마워요. 이게 끝인가요?",
+ "Okay, I'll wait.":"네, 기다릴게요.",
+ "Where is the tax refund office?":"택스 리펀드 창구가 어디예요?",
+ "How much is the refund?":"환급액이 얼마예요?",
+ "Can I use the kiosk?":"무인 기계 써도 되나요?",
+ "Is this car automatic?":"이 차 자동 변속인가요?"
+},
+days:[
+{title:"가게에서 환급 서류 받기",
+ words:[["tax refund","세금 환급","택스 리펀드"],["tax-free","면세","택스 프리"],["form","서류, 양식","폼"],["minimum","최소 금액","미니멈"],["purchase","구매(한 물건)","퍼처스"],["passport","여권","패스포트"],["receipt","영수증","리씨트"],["VAT","부가가치세","브이에이티"],["eligible","대상이 되는","엘리저블"],["same day","같은 날","세임 데이"],["sign","서명하다","사인"],["envelope","봉투","엔벌로프"]],
+ listen:[
+  {ko:"택스 리펀드 서류 드릴까요?", v:["Would you like a tax refund form?","Do you want to do tax-free?","Would you like the tax-free paperwork?"], pr:"우쥬 라이크 어 택스 리펀드 폼?", tip:"<b>tax refund</b>, <b>tax-free</b>가 들리면 환급 질문이에요. 여권을 바로 꺼내세요.", r:"Yes, please. Here is my passport."},
+  {ko:"여권이 필요해요.", v:["I'll need your passport, please.","Can I see your passport for the tax refund?","Passport, please."], pr:"아일 니드 유어 패스포트, 플리즈", tip:"환급은 여권이 꼭 있어야 해요. 쇼핑 갈 때 여권(또는 사본)을 챙기세요.", r:"Here you are."},
+  {ko:"100유로 이상 사셔야 환급돼요.", v:["You need to spend at least one hundred euros.","The minimum for tax-free is one hundred euros.","It has to be over one hundred euros."], pr:"유 니드 투 스펜드 앳 리스트 원 헌드레드 유로즈", tip:"<b>minimum</b>, <b>at least</b> = 최소. 나라마다 기준 금액이 달라요.", r:"Can I add one more item?"},
+  {ko:"환급은 카드로 받으세요, 현금으로 받으세요?", v:["Would you like the refund on your card or in cash?","Card or cash for the refund?","Do you want it back to your card?"], pr:"우쥬 라이크 더 리펀드 온 유어 카드 오어 인 캐시?", tip:"카드 환급은 수수료가 적고, 현금은 바로 받지만 수수료가 붙어요.", r:"To my card, please."},
+  {ko:"출국 전에 공항에서 이 서류에 도장을 받으세요.", v:["Get this form stamped at the airport before you leave.","Take this to customs at the airport.","You need a customs stamp at the airport."], pr:"겟 디스 폼 스탬프트 앳 디 에어포트", tip:"<b>stamp</b> = 도장, <b>customs</b> = 세관. 도장이 없으면 환급이 안 돼요.", r:"Where do I get it stamped?"}
+ ],
+ speak:[
+  {en:"Can I get a tax refund?", ko:"택스 리펀드 받을 수 있나요?", pr:"캔 아이 겟 어 택스 리펀드?", tip:"계산하기 전에 먼저 물어보세요. 계산 후엔 안 되는 곳도 있어요."},
+  {en:"Is this shop tax-free?", ko:"여기 면세 되는 가게예요?", pr:"이즈 디스 샵 택스 프리?", tip:"문에 <b>Tax Free</b> 스티커가 붙은 가게가 많아요."},
+  {en:"How much do I need to spend?", ko:"얼마 이상 사야 돼요?", pr:"하우 머치 두 아이 니드 투 스펜드?", tip:"<b>spend</b> = 돈을 쓰다. 최소 금액을 물을 때 써요."},
+  {en:"Could you fill out the form for me?", ko:"서류 좀 작성해 주시겠어요?", pr:"쿠쥬 필 아웃 더 폼 포 미?", tip:"<b>fill out</b> = 작성하다. 대부분 직원이 대신 써 줘요."},
+  {en:"I'd like the refund to my card, please.", ko:"환급은 카드로 받을게요.", pr:"아이드 라이크 더 리펀드 투 마이 카드, 플리즈", tip:"<b>I'd like ___, please.</b> 틀. 카드를 보여 주며 말하세요."}
+ ],
+ dialog:[
+  {sit:"계산대에서 택스 리펀드가 되는지 물어보세요.", o:["Can I get a tax refund?","Fill it up, please.","No, thank you."], then:["Of course. How much did you spend today?","물론이죠. 오늘 얼마 사셨어요?"]},
+  {w:0, o:["Yes, please. Here is my passport.","No problems. It was great.","Four players, please."]},
+  {w:1, o:["Here you are.","To my card, please.","I want to cancel."]},
+  {w:2, o:["Can I add one more item?","Where do I get it stamped?","Nice shot!"]},
+  {w:3, o:["To my card, please.","Here you are.","Pump number three, please."]},
+  {sit:"서류 쓰는 게 어려워요. 대신 작성해 달라고 부탁해 보세요.", o:["Could you fill out the form for me?","Is this car automatic?","Two coffees, please."], then:["Sure. Just sign here, please.","네. 여기에 서명만 해 주세요."]},
+  {w:4, o:["Where do I get it stamped?","Can I add one more item?","Where is the restroom?"]}
+ ]},
+{title:"공항에서 환급받기",
+ words:[["customs","세관","커스텀즈"],["stamp","도장","스탬프"],["kiosk","무인 기계","키오스크"],["counter","창구","카운터"],["unused","사용하지 않은","언유즈드"],["check in","탑승 수속하다","체크 인"],["before","~전에","비포"],["refund office","환급 창구","리펀드 오피스"],["fee","수수료","피"],["cash refund","현금 환급","캐시 리펀드"],["mailbox","우체통","메일박스"],["line","줄","라인"]],
+ listen:[
+  {ko:"사신 물건 좀 보여 주세요.", v:["Can I see the items you bought?","Please show me your purchases.","I need to see the goods, please."], pr:"캔 아이 씨 디 아이템즈 유 보트?", tip:"물건 검사가 있을 수 있어요. 환급받을 물건은 짐 부치기 전에 들고 가세요.", r:"Sure. They're in this bag."},
+  {ko:"물건은 사용하지 않은 상태여야 해요.", v:["The items must be unused.","They need to be new and unused.","You can't use the items before you leave."], pr:"디 아이템즈 머스트 비 언유즈드", tip:"<b>unused</b> = 안 쓴. 포장을 뜯지 않은 게 안전해요.", r:"Yes, they're all new."},
+  {ko:"현금으로 받으시면 수수료가 있어요.", v:["There's a fee for a cash refund.","Cash refunds have a small fee.","If you want cash, we charge a fee."], pr:"데어즈 어 피 포 어 캐시 리펀드", tip:"<b>fee</b> = 수수료. 카드로 받으면 대개 수수료가 적어요.", r:"Then I'll take it on my card."},
+  {ko:"도장 받으셨어요. 저쪽 우체통에 넣으세요.", v:["You're stamped. Just drop it in that mailbox.","All done. Put the envelope in the box over there.","Now mail it in the box over there."], pr:"유어 스탬프트. 저스트 드롭 잇 인 댓 메일박스", tip:"<b>mailbox</b>, <b>box</b> = 우체통. 봉투에 넣어 부치면 끝이에요.", r:"Thank you. Is that all?"},
+  {ko:"줄이 길어요. 30분쯤 걸려요.", v:["The line is long. It'll take about thirty minutes.","There's about a thirty-minute wait.","Expect to wait half an hour."], pr:"더 라인 이즈 롱. 잇일 테이크 어바웃 써티 미닛츠", tip:"<b>half an hour</b> = 30분. 환급 줄은 길어서 공항에 일찍 가야 해요.", r:"Okay, I'll wait."}
+ ],
+ speak:[
+  {en:"Where is the tax refund office?", ko:"택스 리펀드 창구가 어디예요?", pr:"웨어 이즈 더 택스 리펀드 오피스?", tip:"<b>Where is the ___?</b> 틀. 공항 안내 데스크에서 물어보세요."},
+  {en:"Do I do this before or after check-in?", ko:"체크인 전에 해요, 후에 해요?", pr:"두 아이 두 디스 비포 오어 애프터 체크인?", tip:"공항마다 달라요. 보통 짐 부치기 전에 세관 도장부터 받아요."},
+  {en:"I need a customs stamp, please.", ko:"세관 도장 받으려고요.", pr:"아이 니드 어 커스텀즈 스탬프, 플리즈", tip:"<b>I need ___</b> = ___가 필요해요. 서류와 여권을 같이 내세요."},
+  {en:"How much is the refund?", ko:"환급액이 얼마예요?", pr:"하우 머치 이즈 더 리펀드?", tip:"<b>How much is ___?</b> 틀. 금액을 꼭 확인하세요."},
+  {en:"Can I use the kiosk?", ko:"무인 기계 써도 되나요?", pr:"캔 아이 유즈 더 키오스크?", tip:"유럽 공항엔 여권과 서류를 찍는 환급 기계가 많아요."}
+ ],
+ dialog:[
+  {sit:"공항에서 택스 리펀드 창구 위치를 물어보세요.", o:["Where is the tax refund office?","Fill it up, please.","Nice shot!"], then:["It's next to gate B, near customs.","B 게이트 옆, 세관 근처에 있어요."]},
+  {w:4, o:["Okay, I'll wait.","Then I'll take it on my card.","I want to cancel."]},
+  {w:0, o:["Sure. They're in this bag.","Yes, they're all new.","Four players, please."]},
+  {w:1, o:["Yes, they're all new.","Sure. They're in this bag.","I need a receipt."]},
+  {w:2, o:["Then I'll take it on my card.","Okay, I'll wait.","Where is the restroom?"]},
+  {sit:"직원에게 환급액이 얼마인지 물어보세요.", o:["How much is the refund?","Can I use the kiosk?","Can I see the menu?"], then:["It's forty-two euros, back to your card.","42유로예요. 카드로 들어가요."]},
+  {w:3, o:["Thank you. Is that all?","Okay, I'll wait.","I'll pay by card."]}
+ ]}
+]});
+
+SITS.push({
+id:"massage", name:"마사지·스파", role:"직원·마사지사", week:18, isNew:true,
+R:{
+ "No. Do you have time now?":"아니요. 지금 시간 되세요?",
+ "A foot massage, please.":"발 마사지 할게요.",
+ "Sixty minutes, please.":"60분이요.",
+ "Yes, together, please.":"네, 같이 할게요.",
+ "Okay. Where can I keep my bag?":"네. 가방은 어디 두면 돼요?",
+ "Can I see the price list?":"가격표 볼 수 있어요?",
+ "Is the tip included?":"팁 포함인가요?",
+ "A little softer, please.":"조금 살살 해 주세요.",
+ "My shoulders are sore.":"어깨가 뻐근해요.",
+ "Okay.":"네.",
+ "Thank you. That was great.":"고마워요. 정말 좋았어요.",
+ "Thank you. How much is it?":"고마워요. 얼마예요?",
+ "Please avoid my left knee.":"왼쪽 무릎은 피해 주세요.",
+ "Stronger, please.":"더 세게 해 주세요."
+},
+days:[
+{title:"예약·코스 고르기",
+ words:[["massage","마사지","마사지"],["foot massage","발 마사지","풋 마사지"],["oil","오일","오일"],["course","코스, 상품","코스"],["minutes","분","미닛츠"],["appointment","예약","어포인트먼트"],["walk-in","예약 없이 방문","워크인"],["available","이용 가능한","어베일러블"],["price list","가격표","프라이스 리스트"],["couple","두 사람 (부부)","커플"],["room","방","룸"],["change","옷을 갈아입다","체인지"]],
+ listen:[
+  {ko:"예약하셨어요?", v:["Do you have an appointment?","Did you book in advance?","Are you a walk-in?"], pr:"두 유 해브 언 어포인트먼트?", tip:"<b>appointment</b>, <b>book</b> = 예약. <b>walk-in</b>은 예약 없이 온 손님이에요.", r:"No. Do you have time now?"},
+  {ko:"어떤 마사지 받으시겠어요?", v:["What kind of massage would you like?","Which massage are you interested in?","What would you like today?"], pr:"왓 카인드 오브 마사지 우쥬 라이크?", tip:"<b>what kind</b> = 어떤 종류. 가격표를 가리키며 답해도 돼요.", r:"A foot massage, please."},
+  {ko:"60분, 90분 있어요.", v:["We have sixty or ninety minutes.","Would you like sixty minutes or ninety?","Sixty or ninety minutes?"], pr:"위 해브 식스티 오어 나인티 미닛츠", tip:"<b>sixty</b>(60)과 <b>sixteen</b>(16)은 헷갈려요. 끝 '티'에 힘이 없으면 60이에요.", r:"Sixty minutes, please."},
+  {ko:"두 분 같은 방에서 받으시겠어요?", v:["Would you like to be in the same room?","Together in one room?","Would you like a couple's room?"], pr:"우쥬 라이크 투 비 인 더 세임 룸?", tip:"<b>same room</b>, <b>together</b> = 같은 방. 부부라면 같이 받는 게 편해요.", r:"Yes, together, please."},
+  {ko:"이 옷으로 갈아입으세요.", v:["Please change into these clothes.","You can change in here.","Please put these on, and I'll be back."], pr:"플리즈 체인지 인투 디즈 클로즈", tip:"<b>change</b> = 갈아입다. 귀중품은 미리 챙기세요.", r:"Okay. Where can I keep my bag?"}
+ ],
+ speak:[
+  {en:"Can we get a massage now?", ko:"지금 마사지 받을 수 있어요?", pr:"캔 위 겟 어 마사지 나우?", tip:"예약 없이 갔을 때 첫마디예요. <b>now</b>에 힘을 주세요."},
+  {en:"Can I see the price list?", ko:"가격표 볼 수 있어요?", pr:"캔 아이 씨 더 프라이스 리스트?", tip:"가격을 먼저 보고 고르면 바가지를 피할 수 있어요."},
+  {en:"A foot massage for two, please.", ko:"발 마사지 두 명이요.", pr:"어 풋 마사지 포 투, 플리즈", tip:"<b>___ for two</b> = ___ 두 명. 식당 주문에도 그대로 써요."},
+  {en:"How long is the wait?", ko:"얼마나 기다려야 해요?", pr:"하우 롱 이즈 더 웨잇?", tip:"<b>How long</b> = 얼마나 오래. 대기 시간을 물을 때 써요."},
+  {en:"Is the tip included?", ko:"팁 포함인가요?", pr:"이즈 더 팁 인클루디드?", tip:"동남아 마사지는 팁을 따로 주는 곳이 많아요. 미리 물어보세요."}
+ ],
+ dialog:[
+  {w:0, o:["No. Do you have time now?","Sixty minutes, please.","No problems. It was great."]},
+  {sit:"가격표를 보여 달라고 해 보세요.", o:["Can I see the price list?","Fill it up, please.","Where do I get it stamped?"], then:["Here you go. The foot massage is popular.","여기 있어요. 발 마사지가 인기예요."]},
+  {w:1, o:["A foot massage, please.","Yes, together, please.","Nice shot!"]},
+  {w:2, o:["Sixty minutes, please.","A foot massage, please.","I want to cancel."]},
+  {w:3, o:["Yes, together, please.","Sixty minutes, please.","I need a receipt."]},
+  {w:4, o:["Okay. Where can I keep my bag?","Yes, together, please.","Pump number three, please."]},
+  {sit:"계산 전에 팁이 포함되어 있는지 물어보세요.", o:["Is the tip included?","Can I see the price list?","Can I see the menu?"], then:["No, the tip is not included.","아니요, 팁은 포함이 아니에요."]}
+ ]},
+{title:"받는 중 세기·부위 말하기",
+ words:[["pressure","압력, 세기","프레셔"],["strong","센","스트롱"],["soft","부드러운","소프트"],["gentle","살살","젠틀"],["hurt","아프다","허트"],["shoulder","어깨","숄더"],["back","등, 허리","백"],["neck","목","넥"],["legs","다리","레그즈"],["sore","뻐근한, 쑤시는","쏘어"],["relax","긴장을 풀다","릴랙스"],["comfortable","편안한","컴퍼터블"]],
+ listen:[
+  {ko:"세기 괜찮으세요?", v:["Is the pressure okay?","How is the pressure?","Is this okay for you?"], pr:"이즈 더 프레셔 오케이?", tip:"<b>pressure</b> = 세기. 받는 중에 가장 많이 듣는 질문이에요.", r:"A little softer, please."},
+  {ko:"특별히 아픈 곳 있으세요?", v:["Do you have any pain anywhere?","Is there any area I should focus on?","Anywhere sore today?"], pr:"두 유 해브 에니 페인 에니웨어?", tip:"<b>pain</b>, <b>sore</b> = 아픈 곳. <b>focus on</b> = 집중하다.", r:"My shoulders are sore."},
+  {ko:"엎드려 주세요.", v:["Please lie on your stomach.","Lie face down, please.","Please turn over onto your front."], pr:"플리즈 라이 온 유어 스터먹", tip:"<b>face down</b>, <b>stomach</b> = 엎드리기. <b>face up</b>, <b>on your back</b> = 바로 눕기.", r:"Okay."},
+  {ko:"다 끝났어요. 천천히 일어나세요.", v:["We're all done. Please get up slowly.","That's it. Take your time getting up.","Finished. Please sit up slowly."], pr:"위어 올 던. 플리즈 겟 업 슬로울리", tip:"<b>done</b>, <b>finished</b> = 끝났어요. <b>slowly</b> = 천천히.", r:"Thank you. That was great."},
+  {ko:"따뜻한 차 드세요.", v:["Here is some hot tea for you.","Please enjoy some warm tea.","Would you like some tea?"], pr:"히어 이즈 썸 핫 티 포 유", tip:"마사지 후 차를 주는 곳이 많아요. 이때 계산과 팁을 정리해요.", r:"Thank you. How much is it?"}
+ ],
+ speak:[
+  {en:"Stronger, please.", ko:"더 세게 해 주세요.", pr:"스트롱거, 플리즈", tip:"한 단어 + <b>please</b>면 충분해요."},
+  {en:"A little softer, please.", ko:"조금 살살 해 주세요.", pr:"어 리틀 소프터, 플리즈", tip:"<b>a little</b>을 붙이면 부드럽게 들려요."},
+  {en:"That hurts a little.", ko:"조금 아파요.", pr:"댓 허츠 어 리틀", tip:"아프면 참지 말고 바로 말하세요. 더 아프면 <b>That hurts!</b>"},
+  {en:"Please focus on my back.", ko:"허리 위주로 해 주세요.", pr:"플리즈 포커스 온 마이 백", tip:"<b>focus on ___</b> = ___ 위주로. 빈칸에 shoulders, legs를 넣어 보세요."},
+  {en:"Please avoid my left knee.", ko:"왼쪽 무릎은 피해 주세요.", pr:"플리즈 어보이드 마이 레프트 니", tip:"<b>avoid</b> = 피하다. 수술했거나 아픈 곳은 시작 전에 말하세요."}
+ ],
+ dialog:[
+  {w:1, o:["My shoulders are sore.","Sixty minutes, please.","No, thank you."]},
+  {sit:"무릎이 안 좋아요. 왼쪽 무릎은 피해 달라고 말해 보세요.", o:["Please avoid my left knee.","Stronger, please.","Can I see the menu?"], then:["Of course. I'll be careful.","물론이죠. 조심할게요."]},
+  {w:2, o:["Okay.","A little softer, please.","I want to cancel."]},
+  {w:0, o:["A little softer, please.","My shoulders are sore.","Fill it up, please."]},
+  {sit:"너무 약해요. 더 세게 해 달라고 말해 보세요.", o:["Stronger, please.","Please avoid my left knee.","Where is the restroom?"], then:["Sure. How is this?","네. 이 정도 어떠세요?"]},
+  {w:3, o:["Thank you. That was great.","My shoulders are sore.","Pump number three, please."]},
+  {w:4, o:["Thank you. How much is it?","A little softer, please.","Nice shot!"]}
+ ]}
+]});
+
+Object.assign(PAT,{
+golf:[
+ [{ko:"오늘 오후 티 타임 있나요?", en:"Do you have a tee time this afternoon?", pr:"두 유 해브 어 티 타임 디스 애프터눈?", tip:"<b>Do you have ___?</b> 틀. 시간만 바꿔 넣으세요. 예: tomorrow morning."},
+  {ko:"사물함 열쇠 주시겠어요?", en:"Could I have a locker key, please?", pr:"쿠드 아이 해브 어 라커 키, 플리즈?", tip:"<b>Could I have ___, please?</b> 틀. 빈칸에 tees, a scorecard도 넣어 보세요."}],
+ [{ko:"공 찾는 것 좀 도와주실래요?", en:"Can you help me find my ball?", pr:"캔 유 헬프 미 파인드 마이 볼?", tip:"<b>Can you ___?</b> 틀. 상대에게 부탁할 때 써요."},
+  {ko:"그늘집은 어디예요?", en:"Where is the halfway house?", pr:"웨어 이즈 더 하프웨이 하우스?", tip:"<b>Where is the ___?</b> 틀. 빈칸에 restroom, clubhouse도 넣어 보세요."}]
+],
+rentacar:[
+ [{ko:"운전자 한 명 추가할 수 있나요?", en:"Can I add another driver?", pr:"캔 아이 애드 어나더 드라이버?", tip:"<b>Can I ___?</b> 틀. 부부가 번갈아 운전하면 꼭 등록하세요. 등록 안 한 사람이 운전하다 사고 나면 보험이 안 될 수 있어요."},
+  {ko:"더 작은 차 있어요?", en:"Do you have a smaller car?", pr:"두 유 해브 어 스몰러 카?", tip:"<b>Do you have ___?</b> 틀. bigger, cheaper도 넣어 보세요."}],
+ [{ko:"가장 가까운 주유소는 어디예요?", en:"Where is the nearest gas station?", pr:"웨어 이즈 더 니어리스트 개스 스테이션?", tip:"<b>Where is the nearest ___?</b> 틀. 유럽에선 petrol station이라고도 해요."},
+  {ko:"반납 영수증 주시겠어요?", en:"Could I have a receipt, please?", pr:"쿠드 아이 해브 어 리씨트, 플리즈?", tip:"<b>Could I have ___, please?</b> 틀. 반납 영수증은 꼭 받아 두세요."}]
+],
+taxrefund:[
+ [{ko:"영수증 한 장으로 합쳐 주실 수 있어요?", en:"Can you put it all on one receipt?", pr:"캔 유 풋 잇 올 온 원 리씨트?", tip:"<b>Can you ___?</b> 틀. 환급은 영수증 한 장 기준인 곳이 많아요."},
+  {ko:"택스 리펀드 서류 주세요.", en:"I'd like a tax refund form, please.", pr:"아이드 라이크 어 택스 리펀드 폼, 플리즈", tip:"<b>I'd like ___, please.</b> 틀. 계산할 때 바로 말하세요."}],
+ [{ko:"세관은 어디예요?", en:"Where is customs?", pr:"웨어 이즈 커스텀즈?", tip:"<b>Where is ___?</b> 틀. 환급 도장은 세관에서 받아요."},
+  {ko:"펜 있어요?", en:"Do you have a pen?", pr:"두 유 해브 어 펜?", tip:"<b>Do you have ___?</b> 틀. 서류 쓸 때 바로 써요."}]
+],
+massage:[
+ [{ko:"오늘 저녁 7시에 예약할 수 있나요?", en:"Can I book for seven tonight?", pr:"캔 아이 북 포 세븐 투나잇?", tip:"<b>Can I ___?</b> 틀. 시간만 바꿔 넣으세요."},
+  {ko:"발 마사지는 얼마예요?", en:"How much is a foot massage?", pr:"하우 머치 이즈 어 풋 마사지?", tip:"<b>How much is ___?</b> 틀. 빈칸에 a body massage도 넣어 보세요."}],
+ [{ko:"수건 하나 더 주시겠어요?", en:"Could I have another towel, please?", pr:"쿠드 아이 해브 어나더 타월, 플리즈?", tip:"<b>Could I have ___, please?</b> 틀. another = 하나 더."},
+  {ko:"근처에 괜찮은 마사지 가게 있어요?", en:"Is there a good massage place near here?", pr:"이즈 데어 어 굿 마사지 플레이스 니어 히어?", tip:"<b>Is there ___ near here?</b> 틀. 호텔 직원에게 물어보세요."}]
+]
+});
+Object.assign(IDIOM,{
+golf:[{ko:"먼저 몸 좀 풀고 올게요", en:"I'm going to warm up first.", pr:"아임 고잉 투 웜 업 퍼스트", tip:"<b>쉬운 설명:</b> <b>warm up</b> = 몸을 풀다. 연습장에 가기 전에 써요."},
+      {ko:"오늘 공이 잘 안 맞네요", en:"I'm not hitting well today.", pr:"아임 낫 히팅 웰 투데이", tip:"<b>쉬운 설명:</b> 웃으며 가볍게 하는 말이에요. 캐디와 분위기가 부드러워져요."}],
+rentacar:[{ko:"한국에서 온라인으로 예약했어요", en:"I booked it online in Korea.", pr:"아이 북트 잇 온라인 인 코리아", tip:"<b>쉬운 설명:</b> <b>book</b> = 예약하다. 예약 확인서를 같이 보여 주세요."},
+      {ko:"기름 넣는 걸 깜빡했어요", en:"I forgot to fill up the tank.", pr:"아이 포갓 투 필 업 더 탱크", tip:"<b>쉬운 설명:</b> <b>I forgot to ___</b> = '___하는 걸 깜빡했어요'."}],
+taxrefund:[{ko:"한꺼번에 계산할게요", en:"I'll pay for everything together.", pr:"아일 페이 포 에브리띵 투게더", tip:"<b>쉬운 설명:</b> 따로 계산하면 최소 금액을 못 넘을 수 있어요. <b>together</b> = 한꺼번에."},
+      {ko:"비행기 시간이 얼마 안 남았어요", en:"My flight leaves soon.", pr:"마이 플라이트 리브즈 쑨", tip:"<b>쉬운 설명:</b> 급할 때 직원에게 말하면 먼저 안내해 주기도 해요."}],
+massage:[{ko:"오늘 많이 걸었어요", en:"We walked a lot today.", pr:"위 웍트 어 랏 투데이", tip:"<b>쉬운 설명:</b> 이렇게 말하면 다리 위주로 해 줘요."},
+      {ko:"딱 좋아요", en:"That's perfect.", pr:"댓츠 퍼펙트", tip:"<b>쉬운 설명:</b> 세기가 마음에 들 때 짧게 쓰는 말이에요."}]
+});
+Object.assign(EXTRA,{
+golf:[{ko:"이 코스는 처음이에요", en:"It's my first time on this course.", pr:"잇츠 마이 퍼스트 타임 온 디스 코스", tip:"<b>쉬운 설명:</b> <b>It's my first time ___</b> = '___는 처음이에요'. 말해 두면 캐디가 더 자세히 알려 줘요."},
+      {ko:"제 공 어디로 갔는지 보셨어요?", en:"Did you see where my ball went?", pr:"디쥬 씨 웨어 마이 볼 웬트?", tip:"<b>쉬운 설명:</b> 공이 안 보일 때 캐디에게 바로 쓰는 말이에요."}],
+rentacar:[{ko:"보험에 뭐가 포함돼요?", en:"What does the insurance cover?", pr:"왓 더즈 디 인슈어런스 커버?", tip:"<b>쉬운 설명:</b> <b>cover</b> = 보장하다. 차 흠집·사람 피해가 모두 포함인지 확인하세요."},
+      {ko:"문제가 생기면 어디로 전화해요?", en:"Who should I call if there's a problem?", pr:"후 슈드 아이 콜 이프 데어즈 어 프라블럼?", tip:"<b>쉬운 설명:</b> 고장·사고 때 연락처는 빌릴 때 미리 받아 두세요."}],
+taxrefund:[{ko:"내일 한국으로 돌아가요", en:"I'm flying back to Korea tomorrow.", pr:"아임 플라잉 백 투 코리아 투모로우", tip:"<b>쉬운 설명:</b> 출국 날짜를 물으면 이렇게 답해요. 환급은 보통 출국할 때 받아요."},
+      {ko:"환급금은 언제 들어와요?", en:"When will I get the money?", pr:"웬 윌 아이 겟 더 머니?", tip:"<b>쉬운 설명:</b> 카드 환급은 몇 주 걸릴 수 있어요. 서류 사진을 찍어 두세요."}],
+massage:[{ko:"오일 없이 해 주세요", en:"No oil, please.", pr:"노 오일, 플리즈", tip:"<b>쉬운 설명:</b> <b>No ___, please.</b> = '___ 빼 주세요'. 식당에서도 No ice, please처럼 써요."},
+      {ko:"잠깐 쉬었다 할게요", en:"Can we take a short break?", pr:"캔 위 테이크 어 쇼트 브레이크?", tip:"<b>쉬운 설명:</b> 화장실이 급하거나 힘들 때 써요."}]
+});
+Object.assign(GRAM,{
+"golf|0|0":"<b>What time is ___?</b> = ___가 몇 시예요? <b>tee time</b>은 출발 시간이에요.",
+"golf|0|1":"<b>How many ___?</b> = ___가 몇 명? <b>players</b>는 치는 사람이에요.",
+"golf|0|2":"<b>riding or walking</b> = 타고 갈지, 걸어갈지. <b>A or B?</b>는 둘 중 하나를 고르는 질문이에요.",
+"golf|0|3":"<b>is paid separately</b> = 따로 내요. <b>in cash</b>는 현금으로예요.",
+"golf|0|4":"<b>Please go to ___.</b> = ___로 가세요. <b>will call you</b>는 '불러 줄 거예요'.",
+"golf|1|0":"<b>You have ___ to the pin.</b> = 핀까지 ___ 남았어요. <b>about</b>은 '약'이에요.",
+"golf|1|1":"<b>breaks to the left</b> = 왼쪽으로 휘어요. <b>aim</b>은 겨냥하다예요.",
+"golf|1|2":"<b>The group ahead</b> = 앞 팀. <b>slow</b>는 느린, <b>wait a moment</b>는 잠깐 기다리기예요.",
+"golf|1|3":"<b>went into ___</b> = ___로 들어갔어요. <b>hit another one</b>은 하나 더 치기예요.",
+"golf|1|4":"<b>Would you like to ___?</b> = ___하시겠어요? <b>after nine holes</b>는 9홀 뒤예요.",
+"rentacar|0|0":"<b>Can I see ___?</b> = ___ 좀 볼 수 있을까요? <b>driver's license</b>는 운전면허증이에요.",
+"rentacar|0|1":"<b>Would you like ___?</b> = ___ 하시겠어요? <b>full coverage</b>는 완전 보장 보험이에요.",
+"rentacar|0|2":"<b>put ___ on your card</b> = 카드에 ___를 걸어 둬요. <b>deposit</b>은 보증금이에요.",
+"rentacar|0|3":"<b>return ___ with a full tank</b> = 가득 채워서 ___를 돌려주세요.",
+"rentacar|0|4":"<b>Let's ___</b> = 같이 ___해요. <b>check for scratches</b>는 흠집을 확인하는 것이에요.",
+"rentacar|1|0":"<b>Which ___?</b> = 어느 ___? <b>pump</b>는 주유기예요.",
+"rentacar|1|1":"<b>How much would you like to ___?</b> = 얼마나 ___하시겠어요? <b>put in</b>은 넣다예요.",
+"rentacar|1|2":"<b>isn't full</b> = 가득 차 있지 않아요. <b>extra charge</b>는 추가 요금이에요.",
+"rentacar|1|3":"<b>How was ___?</b> = ___ 어땠어요? <b>Any problems?</b>는 '문제 있었어요?'예요.",
+"rentacar|1|4":"<b>This is ___.</b> = 여기는 ___예요. <b>toll road</b>는 유료 도로예요.",
+"taxrefund|0|0":"<b>Would you like ___?</b> = ___ 드릴까요? <b>form</b>은 서류예요.",
+"taxrefund|0|1":"<b>I'll need ___</b> = ___가 필요해요. 직원이 공손하게 요청하는 말이에요.",
+"taxrefund|0|2":"<b>at least</b> = 최소한. <b>spend</b>는 돈을 쓰다예요.",
+"taxrefund|0|3":"<b>on your card or in cash</b> = 카드로, 아니면 현금으로. 둘 중 고르는 질문이에요.",
+"taxrefund|0|4":"<b>Get ___ stamped</b> = ___에 도장을 받으세요. <b>before you leave</b>는 떠나기 전에예요.",
+"taxrefund|1|0":"<b>the items you bought</b> = 사신 물건. <b>Can I see ___?</b>는 보여 달라는 말이에요.",
+"taxrefund|1|1":"<b>must be ___</b> = 꼭 ___여야 해요. <b>unused</b>는 사용하지 않은.",
+"taxrefund|1|2":"<b>There's a fee for ___</b> = ___에는 수수료가 있어요.",
+"taxrefund|1|3":"<b>drop it in ___</b> = ___에 넣으세요. <b>mailbox</b>는 우체통이에요.",
+"taxrefund|1|4":"<b>It'll take ___</b> = ___ 걸릴 거예요. <b>line</b>은 줄이에요.",
+"massage|0|0":"<b>Do you have ___?</b> = ___ 있어요? <b>appointment</b>는 예약이에요.",
+"massage|0|1":"<b>What kind of ___?</b> = 어떤 종류의 ___? 고르라는 질문이에요.",
+"massage|0|2":"<b>A or B?</b> = 둘 중 어느 것? <b>sixty</b>는 60, <b>ninety</b>는 90이에요.",
+"massage|0|3":"<b>the same room</b> = 같은 방. <b>together</b>는 함께예요.",
+"massage|0|4":"<b>change into ___</b> = ___로 갈아입다. <b>clothes</b>는 옷이에요.",
+"massage|1|0":"<b>Is ___ okay?</b> = ___ 괜찮아요? <b>pressure</b>는 누르는 세기예요.",
+"massage|1|1":"<b>Do you have any pain?</b> = 아픈 곳 있어요? <b>anywhere</b>는 어디든.",
+"massage|1|2":"<b>lie on your stomach</b> = 배를 대고 눕기, 즉 엎드리기예요.",
+"massage|1|3":"<b>We're all done.</b> = 다 끝났어요. <b>get up slowly</b>는 천천히 일어나기.",
+"massage|1|4":"<b>Here is ___ for you.</b> = ___ 드릴게요. <b>hot tea</b>는 따뜻한 차예요."
+});
+
 const GR={}; SITS.forEach(s=>Object.assign(GR,s.R));
 const FRAMES=[
  [/^Could I have/,"___ 좀 주시겠어요?","무엇이든 공손하게 부탁할 때 쓰는 틀이에요. ___ 자리에 원하는 것을 넣으면 돼요.","예: Could I have a napkin, please? (냅킨 좀 주세요)"],
@@ -2179,7 +2565,7 @@ const STEP_MIN = [3,6,3,3];
 const PROFILES = ["나"]; // 9,900원 1인용: 프로필 1개 (부부용 등 2인 판매 시 ["나","동행"]으로 복원)
 const OLD_NAME = {"희찬":"나","미향":"동행","아내":"동행"}; // 이전 이름 → 새 이름
 const ACC_NAME = {us:"미국식", uk:"영국식"};
-const REVIEW = {id:"review", name:"종합 복습", role:"여러 사람", week:15};
+const REVIEW = {id:"review", name:"종합 복습", role:"여러 사람", week:19};
 const ALL = [...SITS, REVIEW];
 const sitById = id => ALL.find(s=>s.id===id);
 
@@ -2238,6 +2624,38 @@ function speak(text, rate, auto){
     if(p && p.catch) p.catch(()=>{ if(!auto) audioErr = true; });
   }catch(e){ if(!auto) audioErr = true; }
 }
+
+const RADIO=[{"n": 1, "t": "숫자·돈 · 시간·날짜", "d": 279, "c": [[7.06, "one", "하나, 1"], [12.14, "two", "둘, 2"], [17.21, "three", "셋, 3"], [22.44, "four", "넷, 4"], [27.53, "five", "다섯, 5"], [32.85, "six", "여섯, 6"], [38.05, "seven", "일곱, 7"], [43.45, "eight", "여덟, 8"], [48.61, "nine", "아홉, 9"], [53.84, "ten", "열, 10"], [59.0, "eleven", "열하나, 11"], [64.49, "twelve", "열둘, 12"], [69.86, "fifteen", "열다섯, 15"], [75.64, "twenty", "스물, 20"], [81.22, "thirty", "서른, 30"], [86.72, "fifty", "쉰, 50"], [92.28, "hundred", "백, 100"], [97.62, "thousand", "천, 1000"], [103.2, "half", "반, 절반"], [108.67, "first", "첫 번째"], [114.3, "money", "돈"], [119.45, "dollar", "달러"], [124.75, "euro", "유로"], [130.09, "cent", "센트"], [135.59, "cheap", "싼"], [140.87, "expensive", "비싼"], [146.83, "today", "오늘"], [152.15, "tomorrow", "내일"], [157.71, "yesterday", "어제"], [163.49, "morning", "아침, 오전"], [169.25, "afternoon", "오후"], [175.12, "evening", "저녁"], [180.5, "night", "밤"], [185.71, "noon", "정오, 낮 12시"], [191.53, "midnight", "자정"], [197.1, "hour", "시간"], [202.34, "minute", "분"], [207.62, "early", "일찍"], [212.95, "late", "늦은, 늦게"], [218.5, "now", "지금"], [223.68, "later", "나중에"], [229.14, "soon", "곧"], [234.31, "always", "항상"], [239.95, "week", "주, 일주일"], [245.44, "weekend", "주말"], [251.14, "month", "달, 월"], [256.56, "year", "해, 년"], [261.78, "Monday", "월요일"], [267.27, "Tuesday", "화요일"], [272.9, "Wednesday", "수요일"]]}, {"n": 2, "t": "시간·날짜 · 사람·가족 · 몸·건강", "d": 284, "c": [[8.42, "Thursday", "목요일"], [14.28, "Friday", "금요일"], [19.92, "Saturday", "토요일"], [25.65, "Sunday", "일요일"], [31.21, "holiday", "휴일, 휴가"], [36.78, "birthday", "생일"], [42.27, "date", "날짜"], [47.65, "husband", "남편"], [53.32, "wife", "아내"], [58.59, "son", "아들"], [64.0, "daughter", "딸"], [69.21, "grandchild", "손주"], [75.22, "family", "가족"], [80.73, "friend", "친구"], [86.2, "man", "남자"], [91.49, "woman", "여자"], [96.76, "child", "아이"], [102.15, "people", "사람들"], [107.55, "staff", "직원"], [112.88, "manager", "책임자, 매니저"], [119.08, "tourist", "관광객"], [124.47, "local", "현지인"], [130.04, "Korean", "한국 사람, 한국어"], [136.28, "English", "영어"], [141.79, "head", "머리"], [146.96, "eye", "눈"], [151.99, "ear", "귀"], [156.98, "nose", "코"], [162.32, "mouth", "입"], [167.38, "tooth", "이, 치아"], [172.81, "hand", "손"], [178.11, "arm", "팔"], [182.97, "finger", "손가락"], [188.63, "knee", "무릎"], [193.74, "foot", "발"], [198.78, "stomach", "배, 위"], [204.11, "chest", "가슴"], [209.49, "skin", "피부"], [214.93, "heart", "심장"], [220.26, "pain", "통증"], [225.6, "sick", "아픈"], [230.8, "tired", "피곤한"], [236.26, "hungry", "배고픈"], [241.83, "thirsty", "목마른"], [247.64, "cold medicine", "감기약"], [253.82, "bandage", "붕대, 반창고"], [259.98, "glasses", "안경"], [265.78, "diabetes", "당뇨"], [271.97, "high blood pressure", "고혈압"], [278.47, "pill", "알약"]]}, {"n": 3, "t": "음식·맛 · 음료", "d": 280, "c": [[6.56, "food", "음식"], [12.04, "rice", "밥, 쌀"], [17.44, "bread", "빵"], [22.48, "noodles", "국수, 면"], [28.23, "soup", "수프, 국"], [33.49, "salad", "샐러드"], [38.96, "pork", "돼지고기"], [44.33, "fish", "생선"], [49.73, "seafood", "해산물"], [55.49, "shrimp", "새우"], [60.92, "egg", "달걀"], [66.11, "cheese", "치즈"], [71.67, "vegetables", "채소"], [77.68, "fruit", "과일"], [83.08, "apple", "사과"], [88.5, "banana", "바나나"], [94.13, "orange", "오렌지"], [99.73, "potato", "감자"], [105.37, "onion", "양파"], [110.76, "garlic", "마늘"], [116.29, "salt", "소금"], [121.62, "pepper", "후추"], [127.07, "butter", "버터"], [132.38, "sauce", "소스"], [137.89, "steak", "스테이크"], [143.37, "spicy", "매운"], [149.12, "sweet", "단"], [154.47, "salty", "짠"], [159.99, "sour", "신"], [165.32, "fresh", "신선한"], [170.84, "raw", "날것의"], [176.19, "well-done", "바싹 익힌"], [182.04, "breakfast buffet", "조식 뷔페"], [188.56, "lunch", "점심"], [194.06, "dinner", "저녁 식사"], [199.68, "snack", "간식"], [205.02, "fork", "포크"], [210.35, "knife", "칼, 나이프"], [215.68, "spoon", "숟가락"], [221.23, "chopsticks", "젓가락"], [227.08, "plate", "접시"], [232.33, "cup", "컵"], [237.02, "coffee", "커피"], [242.62, "tea", "차"], [247.7, "milk", "우유"], [252.92, "juice", "주스"], [258.39, "beer", "맥주"], [263.62, "wine", "와인"], [268.88, "red wine", "레드 와인"], [274.79, "ice", "얼음"]]}, {"n": 4, "t": "음료 · 옷·소지품 · 장소·건물", "d": 290, "c": [[7.92, "no ice", "얼음 빼고"], [14.0, "refill", "리필"], [19.51, "clothes", "옷"], [24.8, "shirt", "셔츠"], [30.16, "pants", "바지"], [35.45, "jacket", "재킷"], [40.91, "coat", "코트"], [46.09, "dress", "원피스"], [51.57, "shoes", "신발"], [57.13, "socks", "양말"], [62.64, "hat", "모자"], [67.82, "scarf", "목도리, 스카프"], [73.69, "umbrella", "우산"], [79.24, "sunglasses", "선글라스"], [85.52, "watch", "손목시계"], [91.16, "ring", "반지"], [96.42, "necklace", "목걸이"], [102.23, "backpack", "배낭"], [107.89, "suitcase", "여행 가방"], [113.83, "purse", "지갑, 손가방"], [119.54, "key", "열쇠"], [124.83, "cell phone", "휴대폰"], [130.73, "power bank", "보조 배터리"], [136.76, "sunscreen", "선크림"], [142.87, "tissue", "휴지"], [148.25, "toothbrush", "칫솔"], [154.0, "shampoo", "샴푸"], [159.88, "hotel", "호텔"], [165.46, "restaurant", "식당"], [171.36, "cafe", "카페"], [176.97, "bakery", "빵집"], [182.59, "market", "시장"], [188.05, "shopping mall", "쇼핑몰"], [194.27, "department store", "백화점"], [200.71, "convenience store", "편의점"], [207.13, "museum", "박물관"], [212.94, "church", "교회, 성당"], [218.56, "temple", "절, 사원"], [223.94, "park", "공원"], [229.14, "beach", "해변"], [234.6, "mountain", "산"], [240.05, "river", "강"], [245.23, "bridge", "다리"], [250.61, "square", "광장"], [256.14, "old town", "구시가지"], [262.09, "street", "거리"], [267.54, "road", "도로"], [272.63, "building", "건물"], [278.12, "downtown", "시내 중심가"], [284.27, "subway", "지하철"]]}, {"n": 5, "t": "장소·건물 · 방향·위치 · 자주 쓰는 동사", "d": 285, "c": [[8.65, "train", "기차"], [14.13, "bus", "버스"], [19.4, "ferry", "여객선"], [24.94, "parking lot", "주차장"], [31.01, "post office", "우체국"], [37.09, "hair salon", "미용실"], [43.26, "pool", "수영장"], [48.62, "here", "여기"], [53.86, "there", "저기"], [59.08, "this way", "이쪽으로"], [64.86, "that way", "저쪽으로"], [70.55, "in front of", "~앞에"], [76.38, "behind", "~뒤에"], [82.01, "between", "~사이에"], [87.88, "inside", "안에"], [93.49, "outside", "밖에"], [99.21, "up", "위로"], [104.29, "down", "아래로"], [109.64, "north", "북쪽"], [115.05, "south", "남쪽"], [120.39, "east", "동쪽"], [125.71, "west", "서쪽"], [131.04, "around the corner", "모퉁이 돌아서"], [137.52, "go", "가다"], [142.68, "come", "오다"], [147.82, "eat", "먹다"], [153.07, "buy", "사다"], [158.32, "pay", "내다, 지불하다"], [163.85, "want", "원하다"], [169.05, "need", "필요하다"], [174.57, "have", "가지다, 있다"], [180.1, "like", "좋아하다"], [185.62, "know", "알다"], [190.86, "understand", "이해하다"], [196.97, "speak", "말하다"], [202.41, "ask", "묻다"], [207.56, "tell", "알려 주다"], [212.88, "see", "보다, 보이다"], [218.2, "listen", "듣다"], [223.62, "wait", "기다리다"], [228.99, "find", "찾다"], [234.51, "look for", "찾아보다"], [240.3, "give", "주다"], [245.41, "take", "가져가다, 타다"], [250.85, "bring", "가져오다"], [256.28, "send", "보내다"], [261.79, "call", "전화하다, 부르다"], [267.54, "open the door", "문을 열다"], [273.94, "close", "닫다"], [279.33, "start", "시작하다"]]}, {"n": 6, "t": "자주 쓰는 동사 · 자주 쓰는 형용사", "d": 279, "c": [[7.69, "finish", "끝내다"], [13.25, "stop", "멈추다"], [18.61, "walk", "걷다"], [23.85, "run", "뛰다"], [29.06, "sit", "앉다"], [34.25, "stand", "서다"], [39.85, "sleep", "자다"], [45.21, "wake up", "일어나다"], [51.03, "wash", "씻다"], [56.43, "use", "쓰다, 사용하다"], [62.12, "try", "해 보다"], [67.42, "choose", "고르다"], [72.92, "think", "생각하다"], [78.43, "forget", "잊다"], [83.76, "remember", "기억하다"], [89.41, "arrive", "도착하다"], [95.16, "leave", "떠나다"], [100.34, "get off", "내리다"], [105.95, "get on", "타다"], [111.33, "turn", "돌다"], [116.63, "good", "좋은"], [121.83, "bad", "나쁜"], [127.18, "big", "큰"], [132.29, "little", "작은, 조금"], [137.86, "long", "긴"], [143.18, "short", "짧은"], [148.71, "new", "새로운"], [154.07, "old", "오래된, 나이 든"], [159.74, "easy", "쉬운"], [165.19, "difficult", "어려운"], [170.94, "fast", "빠른"], [176.32, "slow", "느린"], [181.65, "busy", "바쁜, 붐비는"], [187.32, "quiet", "조용한"], [192.64, "warm", "따뜻한"], [198.04, "cool", "시원한"], [203.34, "dirty", "더러운"], [208.71, "wet", "젖은"], [213.86, "heavy", "무거운"], [219.19, "light", "가벼운"], [224.65, "dark", "어두운"], [230.02, "beautiful", "아름다운"], [235.86, "happy", "행복한"], [241.35, "ready", "준비된"], [246.77, "sure", "확실한, 물론"], [252.63, "same", "같은"], [258.04, "different", "다른"], [263.57, "enough", "충분한"], [268.96, "more", "더"], [274.01, "less", "덜"]]}, {"n": 7, "t": "자주 쓰는 형용사 · 인사·짧은 말 · 공항", "d": 300, "c": [[8.5, "very", "매우"], [13.69, "too much", "너무 많은"], [19.42, "everything", "모든 것"], [25.17, "something", "무언가"], [30.88, "another", "다른 하나, 하나 더"], [36.69, "only", "~만, 오직"], [42.1, "hello", "안녕하세요"], [47.76, "goodbye", "안녕히 계세요"], [53.58, "please", "부탁해요"], [59.22, "thank you", "고맙습니다"], [65.2, "sorry", "미안합니다"], [70.82, "yes", "네"], [76.0, "no", "아니요"], [81.17, "okay", "좋아요, 알겠어요"], [87.1, "of course", "물론이죠"], [92.86, "no problem", "괜찮아요, 문제없어요"], [99.67, "welcome", "환영합니다"], [105.42, "cheers", "건배"], [110.8, "good morning", "좋은 아침이에요"], [116.92, "good night", "안녕히 주무세요"], [123.01, "nice to meet you", "만나서 반가워요"], [129.9, "see you", "또 봐요"], [135.58, "pardon", "뭐라고요?"], [141.21, "one moment", "잠깐만요"], [147.3, "let's go", "가요, 갑시다"], [153.37, "be careful", "조심하세요"], [159.37, "passport", "여권"], [164.97, "boarding pass", "탑승권"], [171.11, "check in", "체크인하다, 짐을 부치다"], [177.56, "luggage", "짐, 수하물"], [183.39, "carry-on", "기내 반입 가방"], [189.72, "aisle seat", "통로 좌석 (s는 소리 안 남)"], [195.62, "window seat", "창가 좌석"], [201.85, "gate", "탑승구"], [207.31, "departure", "출발"], [213.15, "flight", "항공편"], [218.66, "overweight", "무게 초과"], [224.43, "fragile", "깨지기 쉬운"], [230.33, "security", "보안검색"], [236.37, "liquids", "액체류"], [242.13, "laptop", "노트북"], [247.93, "tray", "검색 바구니"], [253.55, "boarding", "탑승"], [259.12, "delayed", "지연된"], [264.74, "cancelled", "취소된"], [270.35, "connecting flight", "환승편"], [276.51, "blanket", "담요"], [282.11, "seatbelt", "안전벨트"], [288.13, "meal", "식사, 기내식"], [293.74, "restroom", "화장실"]]}, {"n": 8, "t": "입국심사·세관 · 식당 · 호텔", "d": 294, "c": [[7.7, "immigration", "입국심사"], [13.91, "visit", "방문"], [19.17, "purpose", "목적"], [24.65, "sightseeing", "관광"], [30.5, "business", "출장, 사업"], [36.13, "stay", "머무르다"], [41.59, "return ticket", "귀국 항공권 (미국은 round-trip)"], [48.25, "address", "주소"], [53.79, "fingerprint", "지문"], [59.83, "camera", "카메라"], [65.26, "alone", "혼자"], [70.76, "together", "함께"], [76.35, "baggage claim", "수하물 찾는 곳"], [82.95, "carousel", "수하물 컨베이어"], [89.24, "customs", "세관"], [94.87, "declare", "신고하다"], [100.75, "exchange", "환전, 교환"], [106.88, "exchange rate", "환율"], [113.0, "fee", "수수료"], [118.32, "coin", "동전"], [123.61, "ATM", "현금 인출기 (영국은 cash machine)"], [129.8, "missing", "없어진"], [135.31, "damaged", "파손된"], [140.91, "exit", "출구"], [146.41, "menu", "메뉴판"], [152.04, "table", "테이블, 자리"], [157.7, "reservation", "예약"], [163.68, "order", "주문(하다)"], [168.99, "recommend", "추천하다"], [175.03, "dish", "요리, 음식 한 접시"], [180.82, "starter", "전채 요리 (애피타이저)"], [186.52, "main course", "메인 요리"], [192.62, "dessert", "디저트 (사막 desert와 구분)"], [198.19, "still water", "일반 물 (탄산 없음)"], [204.35, "sparkling water", "탄산수"], [211.0, "glass", "잔, 유리컵"], [216.69, "bill", "계산서 (미국은 check)"], [221.99, "card", "카드"], [227.27, "cash", "현금"], [232.42, "tip", "팁"], [237.27, "included", "포함된"], [243.11, "receipt", "영수증"], [248.81, "change", "거스름돈"], [254.57, "delicious", "맛있는"], [260.33, "toilet", "화장실 (유럽식)"], [265.65, "takeaway", "포장 (미국은 to go)"], [271.2, "allergic", "알레르기가 있는"], [277.03, "napkin", "냅킨"], [282.7, "check-in", "체크인"], [288.52, "check-out", "체크아웃"]]}, {"n": 9, "t": "호텔 · 택시·기차·지하철 · 길 묻기", "d": 297, "c": [[8.21, "key card", "카드키"], [13.99, "floor", "층"], [19.3, "elevator", "엘리베이터 (영국은 lift)"], [25.25, "breakfast", "아침 식사, 조식"], [31.42, "deposit", "보증금"], [37.2, "Wi-Fi password", "와이파이 비밀번호"], [44.32, "towel", "수건"], [49.65, "front desk", "프런트 (영국은 reception)"], [55.49, "luggage storage", "짐 보관"], [62.07, "late check-out", "늦은 체크아웃"], [68.61, "air conditioning", "에어컨"], [74.75, "heating", "난방"], [80.28, "hot water", "온수"], [86.21, "broken", "고장 난"], [92.03, "noisy", "시끄러운"], [97.74, "toilet paper", "휴지"], [103.87, "extra", "추가의"], [109.52, "clean", "청소하다, 깨끗한"], [115.6, "safe", "금고"], [120.96, "minibar", "미니바"], [126.7, "charge", "요금, 청구하다"], [132.65, "city tax", "도시세 (숙박세)"], [138.7, "taxi", "택시"], [144.32, "meter", "미터기"], [149.8, "fare", "요금"], [155.1, "trunk", "트렁크 (영국은 boot)"], [160.47, "airport", "공항"], [165.87, "station", "역"], [171.23, "drop off", "내려 주다"], [177.07, "traffic", "교통 체증"], [182.73, "pick up", "태우러 오다"], [188.29, "ticket", "표"], [193.51, "one-way", "편도 (영국은 single)"], [199.13, "return", "왕복 (미국은 round trip)"], [204.8, "platform", "승강장"], [210.66, "line", "노선"], [215.97, "transfer", "환승"], [221.7, "next stop", "다음 정류장"], [227.96, "seat reservation", "좌석 예약"], [234.75, "validate", "(표를) 개찰하다"], [240.66, "ticket machine", "발권기"], [246.92, "carriage", "객차 (미국은 car)"], [252.47, "direction", "방향"], [258.25, "excuse me", "실례합니다"], [264.68, "far", "먼"], [270.04, "near", "가까운"], [275.33, "left", "왼쪽"], [280.59, "right", "오른쪽"], [285.91, "straight", "직진, 곧장"], [291.6, "corner", "모퉁이"]]}, {"n": 10, "t": "길 묻기 · 카페·빵집·마트 · 쇼핑·면세", "d": 294, "c": [[8.4, "block", "블록, 구역"], [13.97, "across from", "~의 맞은편"], [19.99, "next to", "~의 옆"], [25.8, "map", "지도"], [30.96, "lost", "길을 잃은"], [36.57, "supermarket", "슈퍼마켓"], [42.9, "entrance", "입구"], [48.54, "upstairs", "위층"], [54.28, "downstairs", "아래층"], [60.33, "open", "열린, 영업 중"], [66.04, "closed", "닫힌, 휴업"], [71.78, "bus stop", "버스 정류장"], [77.9, "crosswalk", "횡단보도"], [83.68, "traffic lights", "신호등"], [89.83, "nearby", "근처에"], [95.57, "latte", "라떼"], [101.32, "cappuccino", "카푸치노"], [107.45, "decaf", "디카페인"], [113.13, "iced", "얼음을 넣은, 아이스"], [119.05, "hot", "뜨거운"], [124.27, "small", "작은"], [129.72, "large", "큰"], [135.16, "to go", "포장 (영국은 take away)"], [140.82, "for here", "매장에서 먹기"], [146.93, "sugar", "설탕"], [152.17, "oat milk", "귀리 우유"], [157.98, "straw", "빨대"], [163.39, "croissant", "크루아상"], [169.2, "sandwich", "샌드위치"], [175.24, "slice", "조각"], [180.67, "bag", "봉투, 가방"], [186.16, "heat up", "데우다"], [191.63, "bottle", "병"], [196.85, "price", "가격"], [202.2, "discount", "할인"], [207.94, "cashier", "계산원, 계산대"], [214.08, "self-checkout", "셀프 계산대"], [220.56, "contactless", "비접촉 결제 (카드 대기)"], [226.93, "PIN", "카드 비밀번호"], [232.62, "size", "사이즈"], [238.17, "fitting room", "탈의실"], [244.07, "try on", "입어 보다"], [249.87, "smaller", "더 작은"], [255.54, "bigger", "더 큰"], [260.8, "color", "색깔"], [266.08, "cheaper", "더 싼"], [271.6, "sale", "세일, 할인 판매"], [277.3, "just looking", "그냥 구경 중"], [283.56, "gift", "선물"], [288.91, "wrap", "포장하다"]]}, {"n": 11, "t": "쇼핑·면세 · 관광지·투어 · 약국·병원", "d": 294, "c": [[8.62, "souvenir", "기념품"], [14.5, "tax refund", "세금 환급"], [20.88, "tax-free", "면세"], [26.7, "form", "서류, 양식"], [32.35, "minimum", "최소 금액"], [38.01, "stamp", "도장"], [43.52, "refund", "환불"], [49.27, "total", "합계"], [54.78, "adult", "성인"], [60.16, "senior", "경로 (노인)"], [65.66, "entrance fee", "입장료"], [71.84, "audio guide", "오디오 가이드"], [78.17, "opening hours", "운영 시간"], [84.84, "exhibition", "전시"], [90.83, "queue", "줄 (미국은 line)"], [95.96, "booking", "예매"], [101.5, "free", "무료의"], [107.01, "flash", "플래시"], [112.5, "cloakroom", "물품 보관소"], [118.61, "tour", "투어, 관광"], [123.85, "guide", "안내원"], [129.09, "meeting point", "집합 장소"], [135.25, "cancel", "취소하다"], [140.92, "weather", "날씨"], [146.28, "photo", "사진"], [151.81, "viewpoint", "전망 좋은 곳"], [157.95, "rain", "비"], [163.19, "boat", "배"], [168.39, "schedule", "일정"], [174.15, "pharmacy", "약국"], [179.91, "medicine", "약"], [185.28, "headache", "두통"], [190.84, "fever", "열"], [196.2, "cold", "감기"], [201.71, "cough", "기침"], [206.95, "sore throat", "인후통, 목 아픔"], [213.53, "stomachache", "복통"], [219.51, "diarrhea", "설사"], [225.29, "allergy", "알레르기"], [231.06, "painkiller", "진통제"], [236.92, "tablet", "알약"], [242.15, "doctor", "의사"], [247.76, "hospital", "병원"], [253.44, "clinic", "의원, 진료소"], [259.11, "appointment", "진료 예약"], [265.08, "emergency", "응급"], [271.06, "ambulance", "구급차"], [277.06, "insurance", "보험"], [282.88, "prescription", "처방전"], [288.88, "hurt", "아프다"]]}, {"n": 12, "t": "약국·병원 · 분실·도난·트러블 · 전화·예약", "d": 302, "c": [[10.73, "dizzy", "어지러운"], [16.24, "ankle", "발목"], [21.6, "blood pressure", "혈압"], [27.62, "stolen", "도난당한"], [33.47, "wallet", "지갑"], [38.7, "phone", "휴대폰"], [44.11, "police", "경찰"], [49.66, "police station", "경찰서"], [55.96, "police report", "경찰 신고서"], [62.57, "embassy", "대사관"], [68.26, "pickpocket", "소매치기"], [74.19, "lost and found", "분실물 센터"], [80.91, "credit card", "신용카드"], [87.2, "help", "도움, 돕다"], [92.61, "problem", "문제"], [98.17, "mistake", "실수, 착오"], [104.19, "wrong", "틀린, 잘못된"], [110.04, "confirmation", "예약 확인서"], [116.39, "charged", "결제된, 청구된"], [122.7, "twice", "두 번"], [127.92, "charger", "충전기"], [133.79, "battery", "배터리"], [139.38, "adapter", "어댑터, 변환 플러그"], [145.83, "missed", "놓친"], [151.09, "last train", "막차"], [157.13, "slowly", "천천히"], [162.79, "party", "일행"], [168.13, "name", "이름"], [173.36, "time", "시간"], [178.66, "tonight", "오늘 밤"], [184.16, "confirm", "확인하다"], [190.0, "available", "가능한, 비어 있는"], [196.19, "full", "꽉 찬"], [201.36, "booked", "예약이 찬"], [206.75, "hold on", "잠시 기다리다"], [212.82, "voicemail", "음성 사서함"], [218.73, "message", "메시지, 전할 말"], [225.02, "signal", "신호, 수신 상태"], [231.21, "wrong number", "잘못 건 번호"], [237.35, "extension", "내선 번호"], [243.62, "operator", "교환원, 상담원"], [249.81, "leave a message", "메시지를 남기다"], [256.57, "repeat", "반복하다"], [262.41, "spell", "철자를 말하다"], [268.08, "hang up", "전화를 끊다"], [273.83, "currency", "통화"], [279.41, "rate", "환율"], [284.73, "withdraw", "인출하다"], [290.73, "bank", "은행"], [296.0, "stuck", "끼인, 걸린"]]}, {"n": 13, "t": "환전·은행·통신 · 기내 · 골프장", "d": 296, "c": [[9.36, "SIM card", "유심 카드"], [15.89, "data", "데이터"], [21.44, "plan", "요금제"], [26.97, "top up", "충전하다"], [32.67, "activate", "개통하다"], [38.55, "network", "통신망"], [44.19, "roaming", "로밍"], [49.7, "phone number", "전화번호"], [55.63, "hotspot", "핫스팟(테더링)"], [61.4, "unlimited", "무제한의"], [67.3, "password", "비밀번호"], [73.14, "Wi-Fi", "와이파이"], [78.87, "seat", "좌석"], [84.17, "aisle", "통로 쪽 좌석"], [89.87, "window", "창가 좌석"], [95.49, "overhead bin", "머리 위 짐칸"], [101.49, "delay", "지연"], [106.86, "fasten", "매다, 채우다"], [112.79, "upgrade", "업그레이드하다"], [118.72, "drink", "음료"], [124.12, "water", "물"], [129.34, "pillow", "베개"], [134.55, "chicken", "닭고기"], [140.13, "beef", "소고기"], [145.53, "headphones", "헤드폰"], [151.46, "spill", "엎지르다"], [157.06, "turbulence", "기류 변화로 인한 흔들림"], [163.82, "tee time", "티 타임 (출발 시간)"], [169.7, "green fee", "그린피 (코스 이용료)"], [175.75, "cart", "골프 카트"], [181.26, "caddie", "캐디"], [186.55, "caddie fee", "캐디피"], [192.51, "locker", "사물함"], [198.26, "rental clubs", "대여 골프채"], [204.78, "driving range", "연습장"], [211.23, "first tee", "1번 홀 출발 지점"], [217.87, "scorecard", "스코어카드"], [223.68, "fairway", "페어웨이"], [229.35, "rough", "러프 (긴 풀)"], [234.66, "bunker", "벙커"], [240.22, "green", "그린"], [245.63, "putt", "퍼트 (굴려 치기)"], [250.65, "hole", "홀"], [255.91, "par", "파 (기준 타수)"], [261.05, "distance", "거리"], [266.77, "yards", "야드 (거리 단위)"], [272.37, "club", "골프채"], [277.73, "uphill", "오르막"], [283.19, "halfway house", "그늘집"], [289.34, "rental car", "렌터카"]]}, {"n": 14, "t": "렌터카·주유 · 면세 환급(택스 리펀드) · 마사지·스파", "d": 299, "c": [[9.38, "driver's license", "운전면허증"], [16.27, "international license", "국제운전면허증"], [23.88, "full coverage", "완전 보장 (자차 포함)"], [30.39, "automatic", "자동 변속"], [36.35, "navigation", "내비게이션"], [42.58, "mileage", "주행 거리"], [48.36, "scratch", "긁힌 자국"], [54.17, "gas station", "주유소"], [60.41, "fill up", "가득 채우다"], [66.31, "unleaded", "무연 휘발유"], [72.17, "diesel", "경유"], [77.6, "pump", "주유기"], [82.77, "parking", "주차"], [88.41, "toll", "통행료"], [93.66, "flat tire", "펑크 난 타이어"], [100.06, "accident", "사고"], [105.7, "fuel", "연료"], [111.13, "purchase", "구매(한 물건)"], [116.63, "VAT", "부가가치세"], [122.08, "eligible", "대상이 되는"], [128.01, "same day", "같은 날"], [133.99, "sign", "서명하다"], [139.67, "envelope", "봉투"], [145.36, "kiosk", "무인 기계"], [151.03, "counter", "창구"], [156.84, "unused", "사용하지 않은"], [162.9, "before", "~전에"], [168.46, "refund office", "환급 창구"], [175.12, "cash refund", "현금 환급"], [181.5, "mailbox", "우체통"], [187.59, "massage", "마사지"], [193.47, "foot massage", "발 마사지"], [199.98, "oil", "오일"], [205.15, "course", "코스, 상품"], [210.48, "minutes", "분"], [215.74, "walk-in", "예약 없이 방문"], [221.73, "price list", "가격표"], [227.82, "couple", "두 사람 (부부)"], [233.17, "room", "방"], [238.37, "pressure", "압력, 세기"], [244.13, "strong", "센"], [249.57, "soft", "부드러운"], [254.99, "gentle", "살살"], [260.58, "shoulder", "어깨"], [266.14, "back", "등, 허리"], [271.36, "neck", "목"], [276.39, "legs", "다리"], [281.79, "sore", "뻐근한, 쑤시는"], [287.51, "relax", "긴장을 풀다"], [293.41, "comfortable", "편안한"]]}];
+const RTOTAL = RADIO.reduce((a,t)=>a+t.c.length,0);
+const radio = new Audio(); radio.preload="none";
+const RS = {n:0, on:false, loop:false, cur:-1};
+function rFile(n){ return "audio/radio/"+String(n).padStart(2,"0")+".mp3"; }
+function rLoad(i, play){
+  RS.n=i; RS.cur=-1; radio.src=rFile(RADIO[i].n);
+  try{ player.pause(); }catch(e){}
+  if("mediaSession" in navigator){ try{ navigator.mediaSession.metadata=new MediaMetadata({title:"트랙 "+RADIO[i].n+". "+RADIO[i].t, artist:"여행 필수 단어 "+RTOTAL+" · 틀어만 두기", album:"왕초보 해외여행 영어"}); }catch(e){} }
+  if(play){ const p=radio.play(); if(p&&p.catch) p.catch(()=>{}); }
+  if(view==="radio") render();
+}
+function rToggle(){ if(!radio.src){ rLoad(RS.n,true); return; } if(radio.paused){ const p=radio.play(); if(p&&p.catch) p.catch(()=>{}); } else radio.pause(); }
+function rNext(d){ const i=(RS.n+d+RADIO.length)%RADIO.length; rLoad(i,true); }
+radio.onplay=()=>{ RS.on=true; try{ player.pause(); }catch(e){} if(view==="radio"||view==="home") render(); };
+radio.onpause=()=>{ RS.on=false; if(view==="radio"||view==="home") render(); };
+radio.onended=()=>{ const q=prof(); q.radio=q.radio||{}; q.radio[RADIO[RS.n].n]=todayStr(); saveProf(q);
+  if(RS.loop) rLoad(RS.n,true); else if(RS.n<RADIO.length-1) rNext(1); else { RS.on=false; if(view==="radio") render(); } };
+radio.ontimeupdate=()=>{
+  if(view!=="radio") return;
+  const c=RADIO[RS.n].c, t=radio.currentTime; let k=-1;
+  for(let j=0;j<c.length;j++){ if(c[j][0]<=t) k=j; else break; }
+  if(k!==RS.cur){ RS.cur=k; const w=$("#rnow"); if(w) w.innerHTML = k<0 ? `<div class="note">곧 시작해요…</div>` : `<div class="en" style="font-size:30px">${esc(c[k][1])}</div><div class="ko b">${esc(c[k][2])}</div><div class="note">${k+1} / ${c.length}</div>`; }
+  const pb=$("#rpb"); if(pb && radio.duration) pb.style.width=(t/radio.duration*100)+"%";
+};
+if("mediaSession" in navigator){ try{
+  navigator.mediaSession.setActionHandler("play",()=>rToggle()); navigator.mediaSession.setActionHandler("pause",()=>radio.pause());
+  navigator.mediaSession.setActionHandler("nexttrack",()=>rNext(1)); navigator.mediaSession.setActionHandler("previoustrack",()=>rNext(-1));
+}catch(e){} }
+const _speak0 = speak;
+speak = function(text, rate, auto){ if(!radio.paused) radio.pause(); return _speak0(text, rate, auto); };
 
 /* ---------- 찾기 색인 ---------- */
 let FIDX = null;
@@ -2443,8 +2861,10 @@ function renderHome(){
     "- 쉬운 단어 위주로 말하고, 한국어는 힌트와 설명에만 써.",
     "- 약 15~20턴(10분 분량)으로 진행해.",
     "- 대화가 끝나면 '오늘 평가'를 해 줘: 잘한 표현 2개, 고칠 표현 2개, 내일 연습할 문장 1개.",
-    "[배운 표현] 다음 메시지로 '오늘 배운 표현' 목록이 올 거야. 그 목록의 표현을 모두 한 번씩 자연스럽게 쓸 수 있도록 질문을 설계해 줘."
+    "[배운 표현] 아래 '오늘 배운 표현' 목록이 있으면, 그 표현을 모두 한 번씩 자연스럽게 쓸 수 있도록 질문을 설계해 줘."
   ].join("\n");
+  const allTxt = promptTxt + (pd ? "\n\n" + (pd ? `[오늘 배운 표현 - ${sitName} ${p.sel.day}일차]\n` + pd.speak.map(x=>`- ${x.en} (${x.ko})`).join("\n") : "") : "");
+  window.__ftAll = allTxt;
   const lessonTxt = pd ? `[오늘 배운 표현 - ${sitName} ${p.sel.day}일차]\n` + pd.speak.map(x=>`- ${x.en} (${x.ko})`).join("\n") : "";
   const ready = sel.id==="review" || loaded[st.acc].has(sel.id);
   const doneMark = (id,d)=> p.done[id+"-"+d] ? "on" : "";
@@ -2458,6 +2878,11 @@ function renderHome(){
       <button class="btn ghost" id="gofind" style="flex:1">🔍 문장 찾기</button>
       <button class="btn ghost" id="gofav" style="flex:1">⭐ 즐겨찾기 ${favCount()||""}</button>
     </div>
+    <div class="card ptcard" id="gor" role="button" tabindex="0" aria-label="틀어만 두기 열기">
+      <div class="pttxt"><h2>🎧 틀어만 두기</h2><div class="note">여행 필수 단어 ${RTOTAL}개 · 화면 꺼도 계속 들려요</div>
+        <div class="ptchips"><span>${RS.on?"▶ 지금 재생 중 · 트랙 "+RADIO[RS.n].n:"산책·운전·설거지하며"}</span></div></div>
+      <span class="ptgo" aria-hidden="true">›</span>
+    </div>
     <div class="card ptcard" id="pt" role="button" tabindex="0" aria-label="패턴 훈련 열기">
       <div class="pttxt"><h2>패턴 훈련</h2><div class="note">틀 하나로 문장이 쭉쭉 늘어요</div>
         <div class="ptchips"><span>Can I ___?</span><span>Where is the ___?</span></div></div>
@@ -2465,7 +2890,7 @@ function renderHome(){
     </div>
     <div class="card">
       <div class="bar"><h2>상황 고르기</h2><span class="min">주 1개 추천</span></div>
-      <div class="sits">${ALL.map(s=>`<button class="sit ${s.id===sel.id?"sel":""}" data-sit="${s.id}"><span class="wk">${s.week}주</span><span class="nm">${esc(s.name)}</span>${s.id==="review"?`<span class="dd"><i class="${p.done["review-1"]?"on":""}"></i></span>`:`<span class="dd"><i class="${doneMark(s.id,1)}"></i><i class="${doneMark(s.id,2)}"></i></span>`}</button>`).join("")}</div>
+      <div class="sits">${ALL.map(s=>`<button class="sit ${s.id===sel.id?"sel":""}" data-sit="${s.id}"><span class="wk">${s.week}주${s.isNew?`<span class="new">NEW</span>`:""}</span><span class="nm">${esc(s.name)}</span>${s.id==="review"?`<span class="dd"><i class="${p.done["review-1"]?"on":""}"></i></span>`:`<span class="dd"><i class="${doneMark(s.id,1)}"></i><i class="${doneMark(s.id,2)}"></i></span>`}</button>`).join("")}</div>
     </div>
     <div class="card">
       <div class="bar"><h2>${esc(sel.name)}</h2>${sel.id==="review"?"":`<div class="seg" role="group" aria-label="학습일">${[1,2].map(d=>`<button data-day="${d}" aria-pressed="${p.sel.day===d}">${d}일차</button>`).join("")}</div>`}</div>
@@ -2485,20 +2910,19 @@ function renderHome(){
     <div class="card">
       <div class="bar"><h2>AI 음성 프리토킹</h2><span class="min">주 2~3회</span></div>
       <ol class="note" style="margin:0;padding-left:20px;line-height:1.55">
-        <li><b>① 프롬프트 복사</b> → 사용하는 AI 앱의 대화창에 붙여넣고 보내기</li>
-        <li><b>② 배운 표현 복사</b> → 같은 대화창에 이어서 붙여넣기</li>
-        <li>음성으로 대화 시작 (막히면 한국어 힌트를 받아요)</li>
+        <li><b>아래 버튼 한 번</b>으로 복사 (오늘 배운 표현까지 함께 들어가요)</li>
+        <li>사용하는 AI 앱 대화창에 붙여넣고 보내기</li>
+        <li>음성 모드로 바꿔 대화 시작 (막히면 한국어 힌트를 받아요)</li>
       </ol>
       <div class="row" role="group" aria-label="난이도">${["초급","중급","상급"].map(l=>`<button class="btn ghost" data-lvl="${l}" aria-pressed="${l===lvl}" style="flex:1;${l===lvl?"border-color:var(--accent);font-weight:700":""}">${l}</button>`).join("")}</div>
       <div class="row">
-        <button class="btn ghost" id="cp1" style="flex:1">① 프롬프트 복사</button>
-        <button class="btn ghost" id="cp2" style="flex:1" ${pd?"":"disabled"}>② 배운 표현 복사</button>
+        <button class="btn" id="cp1" style="flex:1">📋 프리토킹 시작 문구 복사</button>
       </div>
       <div class="row">
         <button class="btn ${talkedToday?"":"ghost"}" id="talk" style="flex:1">${talkedToday?"오늘 프리토킹 완료 ✓":"오늘 프리토킹 했어요"}</button>
       </div>
       <textarea id="cpbox" readonly rows="6" style="display:none;width:100%;font-size:15px;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--surface);color:var(--ink)"></textarea>
-      <div class="note" id="cpmsg">${pd?"":"배운 표현 복사는 상황을 고른 뒤에 쓸 수 있어요."}</div>
+      <div class="note" id="cpmsg"></div>
     </div>
     <div class="card">
       <div class="bar"><h2>진도 보관</h2><span class="min">기기 변경 대비</span></div>
@@ -2523,6 +2947,7 @@ function renderHome(){
   $("#main").querySelectorAll("[data-pr]").forEach(b=>b.onclick=()=>{ const q=prof(); q.set.pr=b.dataset.pr==="on"; saveProf(q); render(); });
   $("#main").querySelectorAll("[data-acc]").forEach(b=>b.onclick=()=>{ const q=prof(); q.set.acc=b.dataset.acc; saveProf(q); render(); preloadSel(); });
   $("#talk").onclick=()=>{ const q=prof(); const t=todayStr(); if(q.talk.includes(t)) q.talk=q.talk.filter(d=>d!==t); else { q.talk.push(t); q.talk=q.talk.slice(-60); } saveProf(q); render(); };
+  $("#gor").onclick=()=>{ view="radio"; render(); }; $("#gor").onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); view="radio"; render(); } };
   $("#pt").onclick=()=>{ view="pattern"; render(); }; $("#pt").onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); view="pattern"; render(); } };
   $("#gofind").onclick=()=>{ S={q:"", fav:false}; view="find"; render(); };
   $("#gofav").onclick=()=>{ S={q:"", fav:true}; view="find"; render(); };
@@ -2542,8 +2967,7 @@ function renderHome(){
     $("#cpmsg").textContent = ok ? msg : "자동 복사가 막혔어요. 아래 상자의 글을 길게 눌러 전체 선택 후 복사하세요.";
   };
   $("#main").querySelectorAll("[data-lvl]").forEach(b=>b.onclick=()=>{ store.set("te_lvl", b.dataset.lvl); render(); });
-  $("#cp1").onclick=()=>copyTxt(promptTxt,"① 프롬프트를 복사했어요. 사용하는 AI 앱의 대화창에 붙여넣고 보내세요. 그다음 ② 배운 표현을 이어서 붙여넣으세요.");
-  $("#cp2").onclick=()=>copyTxt(lessonTxt,"② 배운 표현을 복사했어요. 방금 보낸 대화창에 이어서 붙여넣으세요.");
+  $("#cp1").onclick=()=>copyTxt(allTxt,"복사했어요. AI 앱 대화창에 붙여넣고 보낸 뒤, 음성 모드로 대화를 시작하세요.");
   const cur = p.cur && p.cur.k===curKey(p) && ["listen","speak","dialog"].includes(p.cur.step) ? p.cur : null;
   const stepLbl = {listen:"듣기",speak:"따라 말하기",dialog:"대화 듣고 대답"};
   const startAt = {listen:startListen, speak:startSpeak, dialog:startDialog};
@@ -2799,6 +3223,37 @@ function nextSel(p){
   const i = SITS.findIndex(s=>s.id===p.sel.sit);
   return i<SITS.length-1 ? {sit:SITS[i+1].id, day:1} : {sit:"review", day:1};
 }
+function ftText(){
+  const p = prof(), sel = sitById(p.sel.sit);
+  const pd = sel.id==="review" ? null : sel.days[(p.sel.day||1)-1];
+  const sitName = sel.id==="review" ? "여행 중 여러 상황" : sel.name;
+  const roleName = sel.id==="review" ? "상황에 맞는 현지 직원" : (sel.role || "현지 직원");
+  const lvl = store.get("te_lvl", "초급");
+  const LVL_RULE = {
+    "초급":"한 번에 한 문장만 말해. 문장은 5단어 안팎으로 짧게. 내가 두 번 연속 막히면 한국어 해석 한 줄을 함께 줘.",
+    "중급":"한 번에 2~3문장을 자연스러운 속도로 말해. 질문은 열린 질문으로 해. 힌트는 내가 '힌트'라고 요청할 때만 줘.",
+    "상급":"원어민 속도로 자연스럽게 말해. 돌발 질문, 가벼운 반론, 되묻기를 섞어. 힌트 없이 영어로만 진행하고, 내가 한국어로 말하면 영어로 다시 말해 보라고 해."
+  };
+  const promptTxt = [
+    "[역할] 너는 한국인 성인 초보자를 위한 1:1 영어 회화 코치야. 목표는 여행지에서 바로 쓸 수 있는 영어를 편하게 말하게 하는 거야.",
+    `[상황] ${sitName}`,
+    `[수준] ${lvl}`,
+    "[진행 규칙]",
+    `- 먼저 짧게 인사하고, 아래 역할로 상황을 한 줄로 설정해 줘: 너는 ${roleName}, 나는 여행자야. (다른 상황의 역할은 쓰지 마)`,
+    "- 내가 말하기 전에 먼저 한 문장을 말하고 기다려.",
+    `- ${LVL_RULE[lvl]}`,
+    "- 내가 막히면 ① 한국어 힌트 한 줄 → ② 핵심 영어 단어 → ③ 그래도 막히면 예문 한 개 순서로 도와줘. 정답을 한 번에 길게 주지 마.",
+    "- 내 문장이 틀리면 맞는 표현을 한 번 보여 주고, 이유를 한국어 한 줄로 설명한 뒤 대화를 이어가.",
+    "- 내 답이 맞으면 'Nice!'처럼 짧게 칭찬하고 다음 질문으로 넘어가.",
+    "- 쉬운 단어 위주로 말하고, 한국어는 힌트와 설명에만 써.",
+    "- 약 15~20턴(10분 분량)으로 진행해.",
+    "- 대화가 끝나면 '오늘 평가'를 해 줘: 잘한 표현 2개, 고칠 표현 2개, 내일 연습할 문장 1개.",
+    "[배운 표현] 아래 '오늘 배운 표현' 목록이 있으면, 그 표현을 모두 한 번씩 자연스럽게 쓸 수 있도록 질문을 설계해 줘."
+  ].join("\n");
+  const allTxt = promptTxt + (pd ? "\n\n" + (pd ? `[오늘 배운 표현 - ${sitName} ${p.sel.day}일차]\n` + pd.speak.map(x=>`- ${x.en} (${x.ko})`).join("\n") : "") : "");
+  const lessonTxt = pd ? `[오늘 배운 표현 - ${sitName} ${p.sel.day}일차]\n` + pd.speak.map(x=>`- ${x.en} (${x.ko})`).join("\n") : "";
+  return allTxt;
+}
 function renderDone(){
   setSteps(4);
   const p = prof(), nx = nextSel(p);
@@ -2811,8 +3266,24 @@ function renderDone(){
         <div><b>${p.sessions}회</b><span>누적 훈련</span></div>
         <div><b>${weekTalks(p)}회</b><span>이번 주 프리토킹</span></div>
       </div>
-      <p class="note" style="margin:0">'몰랐어요' 한 단어는 내일 다시 나와요. 오늘 배운 상황으로 AI 음성 프리토킹도 해 보세요.</p>
-    </div>`;
+      <p class="note" style="margin:0">'몰랐어요' 한 단어는 내일 다시 나와요.</p>
+    </div>
+    ${LES.speak.length?`<div class="card"><div class="bar"><h2>오늘의 핵심 3문장</h2><span class="min">한 번 더 소리 내기</span></div>
+      ${LES.speak.slice(0,3).map((x,k)=>`<button class="btn ghost" data-ks="${k}" style="text-align:left;white-space:normal"><div class="en sm">${IC} ${esc(x.en)}</div><div class="note" style="margin:0">${esc(x.ko)}</div></button>`).join("")}</div>`:""}
+    ${p.sel.sit==="review"?"":`<div class="card ftcard"><div class="bar"><h2>이어서 AI와 실전 대화</h2><span class="min">5~10분</span></div>
+      <div class="note" style="margin:0">방금 배운 문장 그대로 AI가 ${esc(sitById(p.sel.sit).role)} 역할을 해요. 복사 → AI 앱에 붙여넣기 → 음성 모드로 말하기.</div>
+      <button class="btn" id="ftcp">📋 프리토킹 시작 문구 복사</button>
+      <textarea id="ftbox" readonly rows="5" style="display:none;width:100%;font-size:14px;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--surface);color:var(--ink)"></textarea>
+      <button class="btn ${p.talk.includes(todayStr())?"":"ghost"}" id="fttalk">${p.talk.includes(todayStr())?"오늘 프리토킹 완료 ✓":"프리토킹 했어요"}</button>
+      <div class="note" id="ftmsg" style="margin:0"></div></div>`}`;
+  $("#main").querySelectorAll("[data-ks]").forEach(b=>b.onclick=()=>speak(LES.speak[+b.dataset.ks].en));
+  if($("#ftcp")) $("#ftcp").onclick=async()=>{
+    const txt = ftText(); const box=$("#ftbox"); box.value=txt; box.style.display="block";
+    let ok=false; try{ await navigator.clipboard.writeText(txt); ok=true; }catch(e){}
+    if(!ok){ try{ box.focus(); box.select(); box.setSelectionRange(0, txt.length); ok=document.execCommand("copy"); }catch(e){} }
+    $("#ftmsg").textContent = ok ? "복사했어요. AI 앱 대화창에 붙여넣고 보낸 뒤, 음성 모드로 말해 보세요." : "자동 복사가 막혔어요. 위 상자의 글을 길게 눌러 전체 복사하세요.";
+  };
+  if($("#fttalk")) $("#fttalk").onclick=()=>{ const q=prof(); const t=todayStr(); if(q.talk.includes(t)) q.talk=q.talk.filter(d=>d!==t); else { q.talk.push(t); q.talk=q.talk.slice(-60); } saveProf(q); renderDone(); };
   foot(`<button class="btn ghost" id="again">한 세트 더</button><button class="btn" id="home">${nx?"다음: "+esc(nxName):"처음으로"}</button>`);
   $("#again").onclick=()=>{ LES = buildLesson(); loadAudio(LES.sitIds, prof().set.acc).then(startWords); };
   $("#home").onclick=()=>{ const q=prof(); if(nx) q.sel=nx; saveProf(q); view="home"; render(); preloadSel(); };
@@ -2851,6 +3322,40 @@ function renderFind(){
   foot(`<div class="row"><button class="btn ghost" id="fswap" style="flex:1">${favOnly?"전체에서 찾기":"즐겨찾기 보기"}</button><button class="btn" id="fhome" style="flex:1">홈으로</button></div>`);
   $("#fswap").onclick = ()=>{ S.fav = !favOnly; render(); };
   $("#fhome").onclick = ()=>{ view="home"; S=null; render(); };
+}
+function renderRadio(){
+  setSteps(-1);
+  const p=prof(), heard=p.radio||{}, t=RADIO[RS.n];
+  const nHeard=Object.keys(heard).length;
+  $("#main").innerHTML = `
+    <div class="card">
+      <div class="bar"><h2>🎧 틀어만 두기</h2><span class="min">필수 단어 ${RTOTAL}개 · ${RADIO.length}트랙</span></div>
+      <div class="note" style="margin:0">영어 → (잠깐 쉼) → 한국어 뜻 → 영어 한 번 더. 쉬는 동안 뜻을 먼저 떠올려 보세요. 화면을 꺼도 계속 나오고, 다음 트랙으로 자동으로 넘어가요.</div>
+    </div>
+    <div class="card center" style="padding:16px 12px">
+      <div class="label">트랙 ${t.n}. ${esc(t.t)}</div>
+      <div id="rnow" style="min-height:96px;display:flex;flex-direction:column;justify-content:center;gap:4px">${radio.src?`<div class="note">${RS.on?"재생 중…":"일시정지"}</div>`:`<div class="note">아래 ▶를 누르면 시작해요</div>`}</div>
+      <div style="width:100%;height:6px;background:var(--line);border-radius:3px;overflow:hidden"><div id="rpb" style="height:100%;width:0;background:var(--accent)"></div></div>
+      <div class="row" style="width:100%;margin-top:6px">
+        <button class="btn ghost" id="rprev" style="flex:1" aria-label="이전 트랙">⏮</button>
+        <button class="btn" id="rplay" style="flex:2">${RS.on?"⏸ 일시정지":"▶ 재생"}</button>
+        <button class="btn ghost" id="rnext" style="flex:1" aria-label="다음 트랙">⏭</button>
+      </div>
+      <button class="btn ghost" id="rloop" style="width:100%;${RS.loop?"border-color:var(--accent);font-weight:700":""}">${RS.loop?"🔁 이 트랙만 반복 중":"🔁 이 트랙만 반복하기"}</button>
+    </div>
+    <div class="card">
+      <div class="bar"><h2>트랙 목록</h2><span class="min">끝까지 들은 트랙 ${nHeard}/${RADIO.length}</span></div>
+      ${RADIO.map((x,i)=>`<button class="btn ghost" data-rt="${i}" style="text-align:left;white-space:normal;${i===RS.n?"border-color:var(--accent)":""}">
+        <b>${x.n}.</b> ${esc(x.t)} <span class="note" style="margin:0">· ${x.c.length}단어 · ${Math.round(x.d/60)}분${heard[x.n]?" · ✓":""}</span></button>`).join("")}
+    </div>
+    <div class="card"><details><summary>트랙 ${t.n} 단어 목록 보기</summary>
+      <div class="vlist">${t.c.map(c=>`<div class="said"><b class="en sm">${esc(c[1])}</b><div class="ko">${esc(c[2])}</div></div>`).join("")}</div></details></div>`;
+  $("#rplay").onclick=rToggle; $("#rprev").onclick=()=>rNext(-1); $("#rnext").onclick=()=>rNext(1);
+  $("#rloop").onclick=()=>{ RS.loop=!RS.loop; render(); };
+  $("#main").querySelectorAll("[data-rt]").forEach(b=>b.onclick=()=>rLoad(+b.dataset.rt,true));
+  RS.cur=-2; radio.ontimeupdate();
+  foot(`<button class="btn" id="rhome">홈으로 (소리는 계속)</button>`);
+  $("#rhome").onclick=()=>{ view="home"; render(); };
 }
 function renderPattern(){
   setSteps(-1);
@@ -2892,7 +3397,7 @@ function curKey(p){ return p.sel.sit+"-"+(p.sel.sit==="review"?1:p.sel.day); }
 function render(){
   if(["listen","speak","dialog"].includes(view) && LES && S && S.mode!=="pattern"){ const q=prof(); q.cur={k:curKey(q), step:view}; saveProf(q); }
   renderWho();
-  ({home:renderHome, words:renderWords, listen:renderListen, speak:renderSpeak, dialog:renderDialog, done:renderDone, pattern:renderPattern, find:renderFind})[view]();
+  ({home:renderHome, words:renderWords, listen:renderListen, speak:renderSpeak, dialog:renderDialog, done:renderDone, pattern:renderPattern, find:renderFind, radio:renderRadio})[view]();
 }
 render(); preloadSel();
 

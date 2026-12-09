@@ -3438,7 +3438,7 @@ function renderPattern(){
   const extras = Object.values(EXTRA).flat();
   $("#main").innerHTML = `
     <div class="card">
-      <div class="bar"><h2>패턴 훈련</h2><span class="min">자주 쓰는 틀 8개</span></div>
+      <div class="bar"><h2>패턴 훈련</h2><span class="min">자주 쓰는 틀 ${APPLY.length}개</span></div>
       <div class="note">틀을 누르면 그 틀부터 마지막 틀까지 순서대로 응용 연습을 해요.</div>
       ${APPLY.map((a,i)=>`<div class="said"><b class="en sm">${i+1}. ${esc(a.frame)}</b><div class="ko">${FRAMES[i][1]}</div><div class="tip">${FRAMES[i][2]} ${FRAMES[i][3]}</div><button class="btn ghost" data-f="${i}">여기부터 순서대로 연습</button></div>`).join("")}
     </div>

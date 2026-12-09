@@ -312,6 +312,11 @@ main{gap:12px}
 @media (max-width:380px){ .sit .new{font-size:9px;padding:0 3px;margin-left:3px} }
 
 [data-ks] svg{width:16px;height:16px;vertical-align:-2px}
+.gbar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.gbar i{display:block;height:100%;background:var(--hl,#2a7b76);border-radius:6px}
+.gdet summary{cursor:pointer;font-weight:700;font-size:15.5px;color:var(--hl,#2a7b76);padding:4px 0;list-style:revert}
+.glist{margin:6px 0 8px;padding-left:2px;list-style:none;display:flex;flex-direction:column;gap:7px;font-size:15px;line-height:1.45}
+.glist li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px}.glist b{display:block;font-size:15.5px;margin-bottom:1px}
+.gnum{background:var(--hl-soft,#d4ebe6);border-radius:10px;padding:9px 11px;font-size:14.5px;line-height:1.55}.gnum b{display:block;margin-bottom:4px}.gg{display:grid;grid-template-columns:1fr auto;gap:2px 10px}.gg em{font-style:normal;font-weight:800;text-align:right}
 </style><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16223b"><link rel="apple-touch-icon" href="icons/icon-192.png"><link rel="icon" href="icons/icon-192.png"><link rel="manifest" href="manifest.json"></head>
 <body>
 <div class="app">
@@ -2939,6 +2944,23 @@ function renderHome(){
       <div class="bar"><h2>${esc(sel.name)}</h2>${sel.id==="review"?"":`<div class="seg" role="group" aria-label="학습일">${[1,2].map(d=>`<button data-day="${d}" aria-pressed="${p.sel.day===d}">${d}일차</button>`).join("")}</div>`}</div>
       <div class="note">${sel.id==="review"?"배운 상황 중 3곳을 골라 단어·듣기·말하기·대화를 섞어서 복습해요.":esc(sel.days[p.sel.day-1].title)+` · 단어 12개, 듣기 5, 말하기 ${sel.days[p.sel.day-1].speak.length}(패턴 드릴 포함), 대화 ${sel.days[p.sel.day-1].dialog.length}턴`}</div>
       <div class="routine">${STEP_NAMES.map((n,i)=>`<span class="num">${i+1}</span><span>${n}</span><span class="min">${STEP_MIN[i]}분</span>`).join("")}</div>
+    </div>
+    <div class="card goal">
+      <div class="bar"><h2>🎯 36일 완주 목표</h2><span class="min">하루 1수업</span></div>
+      ${(()=>{const n=Object.keys(p.done).filter(k=>!k.startsWith("review")).length, T=SITS.length*2; return `<div class="gbar"><i style="width:${Math.round(n/T*100)}%"></i></div><div class="note">${n>=T?"완주했어요! 이제 복습과 프리토킹으로 굳혀 보세요.":`${n}/${T} 수업 완료 · 남은 수업 ${T-n}개`}</div>`})()}
+      <details class="gdet">
+        <summary>완주하면 여행에서 이런 걸 혼자 할 수 있어요</summary>
+        <ul class="glist">
+          <li><b>✈️ 공항</b> "Window or aisle?" 알아듣고 "Aisle, please." 바로 대답하기, 짐 부치기</li>
+          <li><b>🛂 입국심사</b> 방문 목적·체류 기간·숙소 질문에 짧게 대답하기</li>
+          <li><b>🍽 식당</b> 주문, 추천 묻기, "Still or sparkling?" 알아듣기, 계산 요청</li>
+          <li><b>🏨 호텔</b> 체크인, "에어컨이 안 돼요" 말하기, 아침에 깨워 달라고 부탁하기</li>
+          <li><b>⛳ 골프장</b> 티 타임 확인, 캐디피 묻기, "This putt breaks to the left." 알아듣기</li>
+          <li><b>💊 약국·분실</b> "머리가 아파요", "여권을 잃어버렸어요" 설명하기</li>
+        </ul>
+        <div class="gnum"><b>36일 동안 익히는 양</b><div class="gg"><span>상황별 핵심 단어</span><em>약 400개</em><span>틀어만 두기 단어</span><em>700개</em><span>따라 말하는 문장</span><em>324개</em><span>듣기 문제</span><em>180개</em><span>대화 연습</span><em>246번</em></div></div>
+        <div class="note">소리 내서 따라 말할수록 입에서 빨리 나와요.</div>
+      </details>
     </div>
     <div class="card">
       <div class="setting"><b>목소리</b>
